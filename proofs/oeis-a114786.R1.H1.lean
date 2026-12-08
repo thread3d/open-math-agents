@@ -1,5 +1,10 @@
 import OMAReductions.R_oeis_a114786_R1
 import Mathlib
+set_option maxRecDepth 20000 in
+section
+set_option maxHeartbeats 20000000 in
+section
+
 
 namespace OMA.A114786Certificate
 
@@ -175,8 +180,6 @@ private theorem prime8867 : Nat.Prime 8867 := by norm_num
 private theorem prime9277 : Nat.Prime 9277 := by norm_num
 private theorem prime9341 : Nat.Prime 9341 := by norm_num
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime10709 : Nat.Prime 10709 := by
   apply check_sound (c := ⟨10709, 2, [2, 2, 2677]⟩) (verified := [2, 2677])
   · intro q hq
@@ -186,8 +189,6 @@ private theorem prime10709 : Nat.Prime 10709 := by
     · exact prime2677
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime10831 : Nat.Prime 10831 := by
   apply check_sound (c := ⟨10831, 7, [2, 3, 5, 19, 19]⟩) (verified := [2, 3, 5, 19])
   · intro q hq
@@ -199,8 +200,6 @@ private theorem prime10831 : Nat.Prime 10831 := by
     · exact prime19
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime11197 : Nat.Prime 11197 := by
   apply check_sound (c := ⟨11197, 2, [2, 2, 3, 3, 311]⟩) (verified := [2, 3, 311])
   · intro q hq
@@ -211,8 +210,6 @@ private theorem prime11197 : Nat.Prime 11197 := by
     · exact prime311
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime12041 : Nat.Prime 12041 := by
   apply check_sound (c := ⟨12041, 3, [2, 2, 2, 5, 7, 43]⟩) (verified := [2, 5, 7, 43])
   · intro q hq
@@ -224,8 +221,6 @@ private theorem prime12041 : Nat.Prime 12041 := by
     · exact prime43
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime12401 : Nat.Prime 12401 := by
   apply check_sound (c := ⟨12401, 3, [2, 2, 2, 2, 5, 5, 31]⟩) (verified := [2, 5, 31])
   · intro q hq
@@ -236,8 +231,6 @@ private theorem prime12401 : Nat.Prime 12401 := by
     · exact prime31
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime15727 : Nat.Prime 15727 := by
   apply check_sound (c := ⟨15727, 3, [2, 3, 2621]⟩) (verified := [2, 3, 2621])
   · intro q hq
@@ -248,8 +241,6 @@ private theorem prime15727 : Nat.Prime 15727 := by
     · exact prime2621
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime16103 : Nat.Prime 16103 := by
   apply check_sound (c := ⟨16103, 5, [2, 83, 97]⟩) (verified := [2, 83, 97])
   · intro q hq
@@ -260,8 +251,6 @@ private theorem prime16103 : Nat.Prime 16103 := by
     · exact prime97
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime19087 : Nat.Prime 19087 := by
   apply check_sound (c := ⟨19087, 19, [2, 3, 3181]⟩) (verified := [2, 3, 3181])
   · intro q hq
@@ -272,8 +261,6 @@ private theorem prime19087 : Nat.Prime 19087 := by
     · exact prime3181
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime21419 : Nat.Prime 21419 := by
   apply check_sound (c := ⟨21419, 2, [2, 10709]⟩) (verified := [2, 10709])
   · intro q hq
@@ -283,8 +270,6 @@ private theorem prime21419 : Nat.Prime 21419 := by
     · exact prime10709
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime21601 : Nat.Prime 21601 := by
   apply check_sound (c := ⟨21601, 7, [2, 2, 2, 2, 2, 3, 3, 3, 5, 5]⟩) (verified := [2, 3, 5])
   · intro q hq
@@ -295,8 +280,6 @@ private theorem prime21601 : Nat.Prime 21601 := by
     · exact prime5
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime21727 : Nat.Prime 21727 := by
   apply check_sound (c := ⟨21727, 3, [2, 3, 3, 17, 71]⟩) (verified := [2, 3, 17, 71])
   · intro q hq
@@ -308,8 +291,6 @@ private theorem prime21727 : Nat.Prime 21727 := by
     · exact prime71
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime22777 : Nat.Prime 22777 := by
   apply check_sound (c := ⟨22777, 7, [2, 2, 2, 3, 13, 73]⟩) (verified := [2, 3, 13, 73])
   · intro q hq
@@ -321,8 +302,6 @@ private theorem prime22777 : Nat.Prime 22777 := by
     · exact prime73
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime22877 : Nat.Prime 22877 := by
   apply check_sound (c := ⟨22877, 2, [2, 2, 7, 19, 43]⟩) (verified := [2, 7, 19, 43])
   · intro q hq
@@ -334,8 +313,6 @@ private theorem prime22877 : Nat.Prime 22877 := by
     · exact prime43
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime31253 : Nat.Prime 31253 := by
   apply check_sound (c := ⟨31253, 2, [2, 2, 13, 601]⟩) (verified := [2, 13, 601])
   · intro q hq
@@ -346,8 +323,6 @@ private theorem prime31253 : Nat.Prime 31253 := by
     · exact prime601
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime44059 : Nat.Prime 44059 := by
   apply check_sound (c := ⟨44059, 2, [2, 3, 7, 1049]⟩) (verified := [2, 3, 7, 1049])
   · intro q hq
@@ -359,8 +334,6 @@ private theorem prime44059 : Nat.Prime 44059 := by
     · exact prime1049
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime44839 : Nat.Prime 44839 := by
   apply check_sound (c := ⟨44839, 6, [2, 3, 3, 47, 53]⟩) (verified := [2, 3, 47, 53])
   · intro q hq
@@ -372,8 +345,6 @@ private theorem prime44839 : Nat.Prime 44839 := by
     · exact prime53
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime47501 : Nat.Prime 47501 := by
   apply check_sound (c := ⟨47501, 3, [2, 2, 5, 5, 5, 5, 19]⟩) (verified := [2, 5, 19])
   · intro q hq
@@ -384,8 +355,6 @@ private theorem prime47501 : Nat.Prime 47501 := by
     · exact prime19
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime58913 : Nat.Prime 58913 := by
   apply check_sound (c := ⟨58913, 3, [2, 2, 2, 2, 2, 7, 263]⟩) (verified := [2, 7, 263])
   · intro q hq
@@ -396,8 +365,6 @@ private theorem prime58913 : Nat.Prime 58913 := by
     · exact prime263
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime62081 : Nat.Prime 62081 := by
   apply check_sound (c := ⟨62081, 6, [2, 2, 2, 2, 2, 2, 2, 5, 97]⟩) (verified := [2, 5, 97])
   · intro q hq
@@ -408,8 +375,6 @@ private theorem prime62081 : Nat.Prime 62081 := by
     · exact prime97
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime62507 : Nat.Prime 62507 := by
   apply check_sound (c := ⟨62507, 2, [2, 31253]⟩) (verified := [2, 31253])
   · intro q hq
@@ -419,8 +384,6 @@ private theorem prime62507 : Nat.Prime 62507 := by
     · exact prime31253
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime62903 : Nat.Prime 62903 := by
   apply check_sound (c := ⟨62903, 5, [2, 7, 4493]⟩) (verified := [2, 7, 4493])
   · intro q hq
@@ -431,8 +394,6 @@ private theorem prime62903 : Nat.Prime 62903 := by
     · exact prime4493
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime63853 : Nat.Prime 63853 := by
   apply check_sound (c := ⟨63853, 2, [2, 2, 3, 17, 313]⟩) (verified := [2, 3, 17, 313])
   · intro q hq
@@ -444,8 +405,6 @@ private theorem prime63853 : Nat.Prime 63853 := by
     · exact prime313
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime64591 : Nat.Prime 64591 := by
   apply check_sound (c := ⟨64591, 3, [2, 3, 5, 2153]⟩) (verified := [2, 3, 5, 2153])
   · intro q hq
@@ -457,8 +416,6 @@ private theorem prime64591 : Nat.Prime 64591 := by
     · exact prime2153
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime66137 : Nat.Prime 66137 := by
   apply check_sound (c := ⟨66137, 3, [2, 2, 2, 7, 1181]⟩) (verified := [2, 7, 1181])
   · intro q hq
@@ -469,8 +426,6 @@ private theorem prime66137 : Nat.Prime 66137 := by
     · exact prime1181
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime70937 : Nat.Prime 70937 := by
   apply check_sound (c := ⟨70937, 3, [2, 2, 2, 8867]⟩) (verified := [2, 8867])
   · intro q hq
@@ -480,8 +435,6 @@ private theorem prime70937 : Nat.Prime 70937 := by
     · exact prime8867
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime74051 : Nat.Prime 74051 := by
   apply check_sound (c := ⟨74051, 6, [2, 5, 5, 1481]⟩) (verified := [2, 5, 1481])
   · intro q hq
@@ -492,8 +445,6 @@ private theorem prime74051 : Nat.Prime 74051 := by
     · exact prime1481
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime74821 : Nat.Prime 74821 := by
   apply check_sound (c := ⟨74821, 6, [2, 2, 3, 5, 29, 43]⟩) (verified := [2, 3, 5, 29, 43])
   · intro q hq
@@ -506,8 +457,6 @@ private theorem prime74821 : Nat.Prime 74821 := by
     · exact prime43
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime95003 : Nat.Prime 95003 := by
   apply check_sound (c := ⟨95003, 2, [2, 47501]⟩) (verified := [2, 47501])
   · intro q hq
@@ -517,8 +466,6 @@ private theorem prime95003 : Nat.Prime 95003 := by
     · exact prime47501
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime111043 : Nat.Prime 111043 := by
   apply check_sound (c := ⟨111043, 2, [2, 3, 3, 31, 199]⟩) (verified := [2, 3, 31, 199])
   · intro q hq
@@ -530,8 +477,6 @@ private theorem prime111043 : Nat.Prime 111043 := by
     · exact prime199
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime116959 : Nat.Prime 116959 := by
   apply check_sound (c := ⟨116959, 3, [2, 3, 101, 193]⟩) (verified := [2, 3, 101, 193])
   · intro q hq
@@ -543,8 +488,6 @@ private theorem prime116959 : Nat.Prime 116959 := by
     · exact prime193
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime134639 : Nat.Prime 134639 := by
   apply check_sound (c := ⟨134639, 13, [2, 7, 59, 163]⟩) (verified := [2, 7, 59, 163])
   · intro q hq
@@ -556,8 +499,6 @@ private theorem prime134639 : Nat.Prime 134639 := by
     · exact prime163
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime166987 : Nat.Prime 166987 := by
   apply check_sound (c := ⟨166987, 3, [2, 3, 3, 9277]⟩) (verified := [2, 3, 9277])
   · intro q hq
@@ -568,8 +509,6 @@ private theorem prime166987 : Nat.Prime 166987 := by
     · exact prime9277
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime174703 : Nat.Prime 174703 := by
   apply check_sound (c := ⟨174703, 3, [2, 3, 11, 2647]⟩) (verified := [2, 3, 11, 2647])
   · intro q hq
@@ -581,8 +520,6 @@ private theorem prime174703 : Nat.Prime 174703 := by
     · exact prime2647
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime176237 : Nat.Prime 176237 := by
   apply check_sound (c := ⟨176237, 2, [2, 2, 44059]⟩) (verified := [2, 44059])
   · intro q hq
@@ -592,8 +529,6 @@ private theorem prime176237 : Nat.Prime 176237 := by
     · exact prime44059
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime180907 : Nat.Prime 180907 := by
   apply check_sound (c := ⟨180907, 12, [2, 3, 11, 2741]⟩) (verified := [2, 3, 11, 2741])
   · intro q hq
@@ -605,8 +540,6 @@ private theorem prime180907 : Nat.Prime 180907 := by
     · exact prime2741
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime217681 : Nat.Prime 217681 := by
   apply check_sound (c := ⟨217681, 22, [2, 2, 2, 2, 3, 5, 907]⟩) (verified := [2, 3, 5, 907])
   · intro q hq
@@ -618,8 +551,6 @@ private theorem prime217681 : Nat.Prime 217681 := by
     · exact prime907
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime224449 : Nat.Prime 224449 := by
   apply check_sound (c := ⟨224449, 19, [2, 2, 2, 2, 2, 2, 3, 7, 167]⟩) (verified := [2, 3, 7, 167])
   · intro q hq
@@ -631,8 +562,6 @@ private theorem prime224449 : Nat.Prime 224449 := by
     · exact prime167
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime224467 : Nat.Prime 224467 := by
   apply check_sound (c := ⟨224467, 2, [2, 3, 11, 19, 179]⟩) (verified := [2, 3, 11, 19, 179])
   · intro q hq
@@ -645,8 +574,6 @@ private theorem prime224467 : Nat.Prime 224467 := by
     · exact prime179
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime232207 : Nat.Prime 232207 := by
   apply check_sound (c := ⟨232207, 3, [2, 3, 13, 13, 229]⟩) (verified := [2, 3, 13, 229])
   · intro q hq
@@ -658,8 +585,6 @@ private theorem prime232207 : Nat.Prime 232207 := by
     · exact prime229
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime248021 : Nat.Prime 248021 := by
   apply check_sound (c := ⟨248021, 2, [2, 2, 5, 12401]⟩) (verified := [2, 5, 12401])
   · intro q hq
@@ -670,8 +595,6 @@ private theorem prime248021 : Nat.Prime 248021 := by
     · exact prime12401
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime259213 : Nat.Prime 259213 := by
   apply check_sound (c := ⟨259213, 2, [2, 2, 3, 21601]⟩) (verified := [2, 3, 21601])
   · intro q hq
@@ -682,8 +605,6 @@ private theorem prime259213 : Nat.Prime 259213 := by
     · exact prime21601
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime269351 : Nat.Prime 269351 := by
   apply check_sound (c := ⟨269351, 11, [2, 5, 5, 5387]⟩) (verified := [2, 5, 5387])
   · intro q hq
@@ -694,8 +615,6 @@ private theorem prime269351 : Nat.Prime 269351 := by
     · exact prime5387
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime277493 : Nat.Prime 277493 := by
   apply check_sound (c := ⟨277493, 2, [2, 2, 173, 401]⟩) (verified := [2, 173, 401])
   · intro q hq
@@ -706,8 +625,6 @@ private theorem prime277493 : Nat.Prime 277493 := by
     · exact prime401
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime311533 : Nat.Prime 311533 := by
   apply check_sound (c := ⟨311533, 23, [2, 2, 3, 13, 1997]⟩) (verified := [2, 3, 13, 1997])
   · intro q hq
@@ -719,8 +636,6 @@ private theorem prime311533 : Nat.Prime 311533 := by
     · exact prime1997
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime375043 : Nat.Prime 375043 := by
   apply check_sound (c := ⟨375043, 3, [2, 3, 62507]⟩) (verified := [2, 3, 62507])
   · intro q hq
@@ -731,8 +646,6 @@ private theorem prime375043 : Nat.Prime 375043 := by
     · exact prime62507
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime403369 : Nat.Prime 403369 := by
   apply check_sound (c := ⟨403369, 11, [2, 2, 2, 3, 7, 7, 7, 7, 7]⟩) (verified := [2, 3, 7])
   · intro q hq
@@ -743,8 +656,6 @@ private theorem prime403369 : Nat.Prime 403369 := by
     · exact prime7
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444109 : Nat.Prime 444109 := by
   apply check_sound (c := ⟨444109, 10, [2, 2, 3, 7, 17, 311]⟩) (verified := [2, 3, 7, 17, 311])
   · intro q hq
@@ -757,8 +668,6 @@ private theorem prime444109 : Nat.Prime 444109 := by
     · exact prime311
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444113 : Nat.Prime 444113 := by
   apply check_sound (c := ⟨444113, 3, [2, 2, 2, 2, 41, 677]⟩) (verified := [2, 41, 677])
   · intro q hq
@@ -769,8 +678,6 @@ private theorem prime444113 : Nat.Prime 444113 := by
     · exact prime677
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444151 : Nat.Prime 444151 := by
   apply check_sound (c := ⟨444151, 3, [2, 3, 3, 3, 5, 5, 7, 47]⟩) (verified := [2, 3, 5, 7, 47])
   · intro q hq
@@ -783,8 +690,6 @@ private theorem prime444151 : Nat.Prime 444151 := by
     · exact prime47
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444167 : Nat.Prime 444167 := by
   apply check_sound (c := ⟨444167, 5, [2, 337, 659]⟩) (verified := [2, 337, 659])
   · intro q hq
@@ -795,8 +700,6 @@ private theorem prime444167 : Nat.Prime 444167 := by
     · exact prime659
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444173 : Nat.Prime 444173 := by
   apply check_sound (c := ⟨444173, 2, [2, 2, 111043]⟩) (verified := [2, 111043])
   · intro q hq
@@ -806,8 +709,6 @@ private theorem prime444173 : Nat.Prime 444173 := by
     · exact prime111043
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444181 : Nat.Prime 444181 := by
   apply check_sound (c := ⟨444181, 2, [2, 2, 3, 5, 11, 673]⟩) (verified := [2, 3, 5, 11, 673])
   · intro q hq
@@ -820,8 +721,6 @@ private theorem prime444181 : Nat.Prime 444181 := by
     · exact prime673
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444307 : Nat.Prime 444307 := by
   apply check_sound (c := ⟨444307, 3, [2, 3, 74051]⟩) (verified := [2, 3, 74051])
   · intro q hq
@@ -832,8 +731,6 @@ private theorem prime444307 : Nat.Prime 444307 := by
     · exact prime74051
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444347 : Nat.Prime 444347 := by
   apply check_sound (c := ⟨444347, 2, [2, 7, 17, 1867]⟩) (verified := [2, 7, 17, 1867])
   · intro q hq
@@ -845,8 +742,6 @@ private theorem prime444347 : Nat.Prime 444347 := by
     · exact prime1867
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444401 : Nat.Prime 444401 := by
   apply check_sound (c := ⟨444401, 3, [2, 2, 2, 2, 5, 5, 11, 101]⟩) (verified := [2, 5, 11, 101])
   · intro q hq
@@ -858,8 +753,6 @@ private theorem prime444401 : Nat.Prime 444401 := by
     · exact prime101
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444443 : Nat.Prime 444443 := by
   apply check_sound (c := ⟨444443, 2, [2, 359, 619]⟩) (verified := [2, 359, 619])
   · intro q hq
@@ -870,8 +763,6 @@ private theorem prime444443 : Nat.Prime 444443 := by
     · exact prime619
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444461 : Nat.Prime 444461 := by
   apply check_sound (c := ⟨444461, 2, [2, 2, 5, 71, 313]⟩) (verified := [2, 5, 71, 313])
   · intro q hq
@@ -883,8 +774,6 @@ private theorem prime444461 : Nat.Prime 444461 := by
     · exact prime313
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444473 : Nat.Prime 444473 := by
   apply check_sound (c := ⟨444473, 3, [2, 2, 2, 7, 7937]⟩) (verified := [2, 7, 7937])
   · intro q hq
@@ -895,8 +784,6 @@ private theorem prime444473 : Nat.Prime 444473 := by
     · exact prime7937
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444487 : Nat.Prime 444487 := by
   apply check_sound (c := ⟨444487, 3, [2, 3, 7, 19, 557]⟩) (verified := [2, 3, 7, 19, 557])
   · intro q hq
@@ -909,8 +796,6 @@ private theorem prime444487 : Nat.Prime 444487 := by
     · exact prime557
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime448927 : Nat.Prime 448927 := by
   apply check_sound (c := ⟨448927, 3, [2, 3, 74821]⟩) (verified := [2, 3, 74821])
   · intro q hq
@@ -921,8 +806,6 @@ private theorem prime448927 : Nat.Prime 448927 := by
     · exact prime74821
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime466033 : Nat.Prime 466033 := by
   apply check_sound (c := ⟨466033, 5, [2, 2, 2, 2, 3, 7, 19, 73]⟩) (verified := [2, 3, 7, 19, 73])
   · intro q hq
@@ -935,8 +818,6 @@ private theorem prime466033 : Nat.Prime 466033 := by
     · exact prime73
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime469823 : Nat.Prime 469823 := by
   apply check_sound (c := ⟨469823, 5, [2, 61, 3851]⟩) (verified := [2, 61, 3851])
   · intro q hq
@@ -947,8 +828,6 @@ private theorem prime469823 : Nat.Prime 469823 := by
     · exact prime3851
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime505051 : Nat.Prime 505051 := by
   apply check_sound (c := ⟨505051, 2, [2, 3, 5, 5, 7, 13, 37]⟩) (verified := [2, 3, 5, 7, 13, 37])
   · intro q hq
@@ -962,8 +841,6 @@ private theorem prime505051 : Nat.Prime 505051 := by
     · exact prime37
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime529097 : Nat.Prime 529097 := by
   apply check_sound (c := ⟨529097, 3, [2, 2, 2, 66137]⟩) (verified := [2, 66137])
   · intro q hq
@@ -973,8 +850,6 @@ private theorem prime529097 : Nat.Prime 529097 := by
     · exact prime66137
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime660067 : Nat.Prime 660067 := by
   apply check_sound (c := ⟨660067, 2, [2, 3, 11, 73, 137]⟩) (verified := [2, 3, 11, 73, 137])
   · intro q hq
@@ -987,8 +862,6 @@ private theorem prime660067 : Nat.Prime 660067 := by
     · exact prime137
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime682333 : Nat.Prime 682333 := by
   apply check_sound (c := ⟨682333, 5, [2, 2, 3, 7, 8123]⟩) (verified := [2, 3, 7, 8123])
   · intro q hq
@@ -1000,8 +873,6 @@ private theorem prime682333 : Nat.Prime 682333 := by
     · exact prime8123
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime963173 : Nat.Prime 963173 := by
   apply check_sound (c := ⟨963173, 3, [2, 2, 7, 41, 839]⟩) (verified := [2, 7, 41, 839])
   · intro q hq
@@ -1013,8 +884,6 @@ private theorem prime963173 : Nat.Prime 963173 := by
     · exact prime839
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime981199 : Nat.Prime 981199 := by
   apply check_sound (c := ⟨981199, 3, [2, 3, 3, 19, 19, 151]⟩) (verified := [2, 3, 19, 151])
   · intro q hq
@@ -1026,8 +895,6 @@ private theorem prime981199 : Nat.Prime 981199 := by
     · exact prime151
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime1169591 : Nat.Prime 1169591 := by
   apply check_sound (c := ⟨1169591, 11, [2, 5, 116959]⟩) (verified := [2, 5, 116959])
   · intro q hq
@@ -1038,8 +905,6 @@ private theorem prime1169591 : Nat.Prime 1169591 := by
     · exact prime116959
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime1306087 : Nat.Prime 1306087 := by
   apply check_sound (c := ⟨1306087, 3, [2, 3, 217681]⟩) (verified := [2, 3, 217681])
   · intro q hq
@@ -1050,8 +915,6 @@ private theorem prime1306087 : Nat.Prime 1306087 := by
     · exact prime217681
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime1481477 : Nat.Prime 1481477 := by
   apply check_sound (c := ⟨1481477, 3, [2, 2, 23, 16103]⟩) (verified := [2, 23, 16103])
   · intro q hq
@@ -1062,8 +925,6 @@ private theorem prime1481477 : Nat.Prime 1481477 := by
     · exact prime16103
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime2249141 : Nat.Prime 2249141 := by
   apply check_sound (c := ⟨2249141, 2, [2, 2, 5, 107, 1051]⟩) (verified := [2, 5, 107, 1051])
   · intro q hq
@@ -1075,8 +936,6 @@ private theorem prime2249141 : Nat.Prime 2249141 := by
     · exact prime1051
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime2306587 : Nat.Prime 2306587 := by
   apply check_sound (c := ⟨2306587, 3, [2, 3, 31, 12401]⟩) (verified := [2, 3, 31, 12401])
   · intro q hq
@@ -1088,8 +947,6 @@ private theorem prime2306587 : Nat.Prime 2306587 := by
     · exact prime12401
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime2321159 : Nat.Prime 2321159 := by
   apply check_sound (c := ⟨2321159, 7, [2, 7, 37, 4481]⟩) (verified := [2, 7, 37, 4481])
   · intro q hq
@@ -1101,8 +958,6 @@ private theorem prime2321159 : Nat.Prime 2321159 := by
     · exact prime4481
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime2543621 : Nat.Prime 2543621 := by
   apply check_sound (c := ⟨2543621, 2, [2, 2, 5, 89, 1429]⟩) (verified := [2, 5, 89, 1429])
   · intro q hq
@@ -1114,8 +969,6 @@ private theorem prime2543621 : Nat.Prime 2543621 := by
     · exact prime1429
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime2544343 : Nat.Prime 2544343 := by
   apply check_sound (c := ⟨2544343, 3, [2, 3, 37, 73, 157]⟩) (verified := [2, 3, 37, 73, 157])
   · intro q hq
@@ -1128,8 +981,6 @@ private theorem prime2544343 : Nat.Prime 2544343 := by
     · exact prime157
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime4444331 : Nat.Prime 4444331 := by
   apply check_sound (c := ⟨4444331, 2, [2, 5, 11, 11, 3673]⟩) (verified := [2, 5, 11, 3673])
   · intro q hq
@@ -1141,8 +992,6 @@ private theorem prime4444331 : Nat.Prime 4444331 := by
     · exact prime3673
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime4444471 : Nat.Prime 4444471 := by
   apply check_sound (c := ⟨4444471, 6, [2, 3, 3, 3, 3, 3, 5, 31, 59]⟩) (verified := [2, 3, 5, 31, 59])
   · intro q hq
@@ -1155,8 +1004,6 @@ private theorem prime4444471 : Nat.Prime 4444471 := by
     · exact prime59
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime4498283 : Nat.Prime 4498283 := by
   apply check_sound (c := ⟨4498283, 2, [2, 2249141]⟩) (verified := [2, 2249141])
   · intro q hq
@@ -1166,8 +1013,6 @@ private theorem prime4498283 : Nat.Prime 4498283 := by
     · exact prime2249141
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime6433103 : Nat.Prime 6433103 := by
   apply check_sound (c := ⟨6433103, 5, [2, 13, 181, 1367]⟩) (verified := [2, 13, 181, 1367])
   · intro q hq
@@ -1179,8 +1024,6 @@ private theorem prime6433103 : Nat.Prime 6433103 := by
     · exact prime1367
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime7331537 : Nat.Prime 7331537 := by
   apply check_sound (c := ⟨7331537, 3, [2, 2, 2, 2, 73, 6277]⟩) (verified := [2, 73, 6277])
   · intro q hq
@@ -1191,8 +1034,6 @@ private theorem prime7331537 : Nat.Prime 7331537 := by
     · exact prime6277
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime8996567 : Nat.Prime 8996567 := by
   apply check_sound (c := ⟨8996567, 5, [2, 4498283]⟩) (verified := [2, 4498283])
   · intro q hq
@@ -1202,8 +1043,6 @@ private theorem prime8996567 : Nat.Prime 8996567 := by
     · exact prime4498283
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime9001033 : Nat.Prime 9001033 := by
   apply check_sound (c := ⟨9001033, 5, [2, 2, 2, 3, 375043]⟩) (verified := [2, 3, 375043])
   · intro q hq
@@ -1214,8 +1053,6 @@ private theorem prime9001033 : Nat.Prime 9001033 := by
     · exact prime375043
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime10492607 : Nat.Prime 10492607 := by
   apply check_sound (c := ⟨10492607, 5, [2, 29, 180907]⟩) (verified := [2, 29, 180907])
   · intro q hq
@@ -1226,8 +1063,6 @@ private theorem prime10492607 : Nat.Prime 10492607 := by
     · exact prime180907
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime13637947 : Nat.Prime 13637947 := by
   apply check_sound (c := ⟨13637947, 2, [2, 3, 7, 29, 11197]⟩) (verified := [2, 3, 7, 29, 11197])
   · intro q hq
@@ -1240,8 +1075,6 @@ private theorem prime13637947 : Nat.Prime 13637947 := by
     · exact prime11197
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime15873007 : Nat.Prime 15873007 := by
   apply check_sound (c := ⟨15873007, 3, [2, 3, 59, 44839]⟩) (verified := [2, 3, 59, 44839])
   · intro q hq
@@ -1253,8 +1086,6 @@ private theorem prime15873007 : Nat.Prime 15873007 := by
     · exact prime44839
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime17202259 : Nat.Prime 17202259 := by
   apply check_sound (c := ⟨17202259, 2, [2, 3, 3, 19, 179, 281]⟩) (verified := [2, 3, 19, 179, 281])
   · intro q hq
@@ -1267,8 +1098,6 @@ private theorem prime17202259 : Nat.Prime 17202259 := by
     · exact prime281
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime18569273 : Nat.Prime 18569273 := by
   apply check_sound (c := ⟨18569273, 3, [2, 2, 2, 2321159]⟩) (verified := [2, 2321159])
   · intro q hq
@@ -1278,8 +1107,6 @@ private theorem prime18569273 : Nat.Prime 18569273 := by
     · exact prime2321159
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime21783197 : Nat.Prime 21783197 := by
   apply check_sound (c := ⟨21783197, 2, [2, 2, 19, 443, 647]⟩) (verified := [2, 19, 443, 647])
   · intro q hq
@@ -1291,8 +1118,6 @@ private theorem prime21783197 : Nat.Prime 21783197 := by
     · exact prime647
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime24691339 : Nat.Prime 24691339 := by
   apply check_sound (c := ⟨24691339, 2, [2, 3, 3, 3, 7, 83, 787]⟩) (verified := [2, 3, 7, 83, 787])
   · intro q hq
@@ -1305,8 +1130,6 @@ private theorem prime24691339 : Nat.Prime 24691339 := by
     · exact prime787
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime25870109 : Nat.Prime 25870109 := by
   apply check_sound (c := ⟨25870109, 3, [2, 2, 11, 397, 1481]⟩) (verified := [2, 11, 397, 1481])
   · intro q hq
@@ -1318,8 +1141,6 @@ private theorem prime25870109 : Nat.Prime 25870109 := by
     · exact prime1481
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime31387319 : Nat.Prime 31387319 := by
   apply check_sound (c := ⟨31387319, 13, [2, 23, 682333]⟩) (verified := [2, 23, 682333])
   · intro q hq
@@ -1330,8 +1151,6 @@ private theorem prime31387319 : Nat.Prime 31387319 := by
     · exact prime682333
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime35315257 : Nat.Prime 35315257 := by
   apply check_sound (c := ⟨35315257, 7, [2, 2, 2, 3, 17, 101, 857]⟩) (verified := [2, 3, 17, 101, 857])
   · intro q hq
@@ -1344,8 +1163,6 @@ private theorem prime35315257 : Nat.Prime 35315257 := by
     · exact prime857
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime37388233 : Nat.Prime 37388233 := by
   apply check_sound (c := ⟨37388233, 10, [2, 2, 2, 3, 3, 7, 31, 2393]⟩) (verified := [2, 3, 7, 31, 2393])
   · intro q hq
@@ -1358,8 +1175,6 @@ private theorem prime37388233 : Nat.Prime 37388233 := by
     · exact prime2393
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime44444149 : Nat.Prime 44444149 := by
   apply check_sound (c := ⟨44444149, 2, [2, 2, 3, 7, 529097]⟩) (verified := [2, 3, 7, 529097])
   · intro q hq
@@ -1371,8 +1186,6 @@ private theorem prime44444149 : Nat.Prime 44444149 := by
     · exact prime529097
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime44444311 : Nat.Prime 44444311 := by
   apply check_sound (c := ⟨44444311, 3, [2, 3, 5, 1481477]⟩) (verified := [2, 3, 5, 1481477])
   · intro q hq
@@ -1384,8 +1197,6 @@ private theorem prime44444311 : Nat.Prime 44444311 := by
     · exact prime1481477
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime44444317 : Nat.Prime 44444317 := by
   apply check_sound (c := ⟨44444317, 6, [2, 2, 3, 7, 53, 67, 149]⟩) (verified := [2, 3, 7, 53, 67, 149])
   · intro q hq
@@ -1399,8 +1210,6 @@ private theorem prime44444317 : Nat.Prime 44444317 := by
     · exact prime149
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime44444459 : Nat.Prime 44444459 := by
   apply check_sound (c := ⟨44444459, 2, [2, 19, 1169591]⟩) (verified := [2, 19, 1169591])
   · intro q hq
@@ -1411,8 +1220,6 @@ private theorem prime44444459 : Nat.Prime 44444459 := by
     · exact prime1169591
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime44444467 : Nat.Prime 44444467 := by
   apply check_sound (c := ⟨44444467, 3, [2, 3, 3, 11, 224467]⟩) (verified := [2, 3, 11, 224467])
   · intro q hq
@@ -1424,8 +1231,6 @@ private theorem prime44444467 : Nat.Prime 44444467 := by
     · exact prime224467
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime44444479 : Nat.Prime 44444479 := by
   apply check_sound (c := ⟨44444479, 15, [2, 3, 13, 61, 9341]⟩) (verified := [2, 3, 13, 61, 9341])
   · intro q hq
@@ -1438,8 +1243,6 @@ private theorem prime44444479 : Nat.Prime 44444479 := by
     · exact prime9341
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime44444489 : Nat.Prime 44444489 := by
   apply check_sound (c := ⟨44444489, 3, [2, 2, 2, 11, 505051]⟩) (verified := [2, 11, 505051])
   · intro q hq
@@ -1450,8 +1253,6 @@ private theorem prime44444489 : Nat.Prime 44444489 := by
     · exact prime505051
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime44444503 : Nat.Prime 44444503 := by
   apply check_sound (c := ⟨44444503, 3, [2, 3, 3, 157, 15727]⟩) (verified := [2, 3, 157, 15727])
   · intro q hq
@@ -1463,8 +1264,6 @@ private theorem prime44444503 : Nat.Prime 44444503 := by
     · exact prime15727
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime47586263 : Nat.Prime 47586263 := by
   apply check_sound (c := ⟨47586263, 5, [2, 53, 448927]⟩) (verified := [2, 53, 448927])
   · intro q hq
@@ -1475,8 +1274,6 @@ private theorem prime47586263 : Nat.Prime 47586263 := by
     · exact prime448927
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime52081507 : Nat.Prime 52081507 := by
   apply check_sound (c := ⟨52081507, 2, [2, 3, 3, 17, 29, 5869]⟩) (verified := [2, 3, 17, 29, 5869])
   · intro q hq
@@ -1489,8 +1286,6 @@ private theorem prime52081507 : Nat.Prime 52081507 := by
     · exact prime5869
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime54551789 : Nat.Prime 54551789 := by
   apply check_sound (c := ⟨54551789, 2, [2, 2, 13637947]⟩) (verified := [2, 13637947])
   · intro q hq
@@ -1500,8 +1295,6 @@ private theorem prime54551789 : Nat.Prime 54551789 := by
     · exact prime13637947
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime62774639 : Nat.Prime 62774639 := by
   apply check_sound (c := ⟨62774639, 7, [2, 31387319]⟩) (verified := [2, 31387319])
   · intro q hq
@@ -1511,8 +1304,6 @@ private theorem prime62774639 : Nat.Prime 62774639 := by
     · exact prime31387319
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime111111109 : Nat.Prime 111111109 := by
   apply check_sound (c := ⟨111111109, 2, [2, 2, 3, 53, 174703]⟩) (verified := [2, 3, 53, 174703])
   · intro q hq
@@ -1524,8 +1315,6 @@ private theorem prime111111109 : Nat.Prime 111111109 := by
     · exact prime174703
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime127555871 : Nat.Prime 127555871 := by
   apply check_sound (c := ⟨127555871, 7, [2, 5, 13, 981199]⟩) (verified := [2, 5, 13, 981199])
   · intro q hq
@@ -1537,8 +1326,6 @@ private theorem prime127555871 : Nat.Prime 127555871 := by
     · exact prime981199
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime199381121 : Nat.Prime 199381121 := by
   apply check_sound (c := ⟨199381121, 3, [2, 2, 2, 2, 2, 2, 2, 5, 311533]⟩) (verified := [2, 5, 311533])
   · intro q hq
@@ -1549,8 +1336,6 @@ private theorem prime199381121 : Nat.Prime 199381121 := by
     · exact prime311533
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime275908007 : Nat.Prime 275908007 := by
   apply check_sound (c := ⟨275908007, 5, [2, 11, 19, 660067]⟩) (verified := [2, 11, 19, 660067])
   · intro q hq
@@ -1562,8 +1347,6 @@ private theorem prime275908007 : Nat.Prime 275908007 := by
     · exact prime660067
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime312489043 : Nat.Prime 312489043 := by
   apply check_sound (c := ⟨312489043, 3, [2, 3, 52081507]⟩) (verified := [2, 3, 52081507])
   · intro q hq
@@ -1574,8 +1357,6 @@ private theorem prime312489043 : Nat.Prime 312489043 := by
     · exact prime52081507
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime317968613 : Nat.Prime 317968613 := by
   apply check_sound (c := ⟨317968613, 2, [2, 2, 13, 17, 31, 41, 283]⟩) (verified := [2, 13, 17, 31, 41, 283])
   · intro q hq
@@ -1589,8 +1370,6 @@ private theorem prime317968613 : Nat.Prime 317968613 := by
     · exact prime283
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime370370369 : Nat.Prime 370370369 := by
   apply check_sound (c := ⟨370370369, 3, [2, 2, 2, 2, 2, 2, 29, 431, 463]⟩) (verified := [2, 29, 431, 463])
   · intro q hq
@@ -1602,8 +1381,6 @@ private theorem prime370370369 : Nat.Prime 370370369 := by
     · exact prime463
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444103 : Nat.Prime 444444103 := by
   apply check_sound (c := ⟨444444103, 3, [2, 3, 3, 24691339]⟩) (verified := [2, 3, 24691339])
   · intro q hq
@@ -1614,8 +1391,6 @@ private theorem prime444444103 : Nat.Prime 444444103 := by
     · exact prime24691339
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444197 : Nat.Prime 444444197 := by
   apply check_sound (c := ⟨444444197, 2, [2, 2, 7, 15873007]⟩) (verified := [2, 7, 15873007])
   · intro q hq
@@ -1626,8 +1401,6 @@ private theorem prime444444197 : Nat.Prime 444444197 := by
     · exact prime15873007
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444199 : Nat.Prime 444444199 := by
   apply check_sound (c := ⟨444444199, 6, [2, 3, 11, 29, 232207]⟩) (verified := [2, 3, 11, 29, 232207])
   · intro q hq
@@ -1640,8 +1413,6 @@ private theorem prime444444199 : Nat.Prime 444444199 := by
     · exact prime232207
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444239 : Nat.Prime 444444239 := by
   apply check_sound (c := ⟨444444239, 7, [2, 7, 19, 71, 101, 233]⟩) (verified := [2, 7, 19, 71, 101, 233])
   · intro q hq
@@ -1655,8 +1426,6 @@ private theorem prime444444239 : Nat.Prime 444444239 := by
     · exact prime233
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444251 : Nat.Prime 444444251 := by
   apply check_sound (c := ⟨444444251, 2, [2, 5, 5, 5, 83, 21419]⟩) (verified := [2, 5, 83, 21419])
   · intro q hq
@@ -1668,8 +1437,6 @@ private theorem prime444444251 : Nat.Prime 444444251 := by
     · exact prime21419
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444313 : Nat.Prime 444444313 := by
   apply check_sound (c := ⟨444444313, 7, [2, 2, 2, 3, 13, 13, 13, 8429]⟩) (verified := [2, 3, 13, 8429])
   · intro q hq
@@ -1681,8 +1448,6 @@ private theorem prime444444313 : Nat.Prime 444444313 := by
     · exact prime8429
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444437 : Nat.Prime 444444437 := by
   apply check_sound (c := ⟨444444437, 2, [2, 2, 111111109]⟩) (verified := [2, 111111109])
   · intro q hq
@@ -1692,8 +1457,6 @@ private theorem prime444444437 : Nat.Prime 444444437 := by
     · exact prime111111109
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime490769207 : Nat.Prime 490769207 := by
   apply check_sound (c := ⟨490769207, 5, [2, 47, 83, 62903]⟩) (verified := [2, 47, 83, 62903])
   · intro q hq
@@ -1705,8 +1468,6 @@ private theorem prime490769207 : Nat.Prime 490769207 := by
     · exact prime62903
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime661375661 : Nat.Prime 661375661 := by
   apply check_sound (c := ⟨661375661, 12, [2, 2, 5, 11, 751, 4003]⟩) (verified := [2, 5, 11, 751, 4003])
   · intro q hq
@@ -1719,8 +1480,6 @@ private theorem prime661375661 : Nat.Prime 661375661 := by
     · exact prime4003
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime1194235901 : Nat.Prime 1194235901 := by
   apply check_sound (c := ⟨1194235901, 3, [2, 2, 5, 5, 11, 13, 23, 3631]⟩) (verified := [2, 5, 11, 13, 23, 3631])
   · intro q hq
@@ -1734,8 +1493,6 @@ private theorem prime1194235901 : Nat.Prime 1194235901 := by
     · exact prime3631
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime1364611543 : Nat.Prime 1364611543 := by
   apply check_sound (c := ⟨1364611543, 6, [2, 3, 7, 131, 248021]⟩) (verified := [2, 3, 7, 131, 248021])
   · intro q hq
@@ -1748,8 +1505,6 @@ private theorem prime1364611543 : Nat.Prime 1364611543 := by
     · exact prime248021
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime1729662281 : Nat.Prime 1729662281 := by
   apply check_sound (c := ⟨1729662281, 6, [2, 2, 2, 5, 17, 2543621]⟩) (verified := [2, 5, 17, 2543621])
   · intro q hq
@@ -1761,8 +1516,6 @@ private theorem prime1729662281 : Nat.Prime 1729662281 := by
     · exact prime2543621
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime2176842533 : Nat.Prime 2176842533 := by
   apply check_sound (c := ⟨2176842533, 2, [2, 2, 3259, 166987]⟩) (verified := [2, 3259, 166987])
   · intro q hq
@@ -1773,8 +1526,6 @@ private theorem prime2176842533 : Nat.Prime 2176842533 := by
     · exact prime166987
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime2448989353 : Nat.Prime 2448989353 := by
   apply check_sound (c := ⟨2448989353, 5, [2, 2, 2, 3, 3, 193, 176237]⟩) (verified := [2, 3, 193, 176237])
   · intro q hq
@@ -1786,8 +1537,6 @@ private theorem prime2448989353 : Nat.Prime 2448989353 := by
     · exact prime176237
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime2786096783 : Nat.Prime 2786096783 := by
   apply check_sound (c := ⟨2786096783, 5, [2, 7, 7, 17, 467, 3581]⟩) (verified := [2, 7, 17, 467, 3581])
   · intro q hq
@@ -1800,8 +1549,6 @@ private theorem prime2786096783 : Nat.Prime 2786096783 := by
     · exact prime3581
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime3459324563 : Nat.Prime 3459324563 := by
   apply check_sound (c := ⟨3459324563, 2, [2, 1729662281]⟩) (verified := [2, 1729662281])
   · intro q hq
@@ -1811,8 +1558,6 @@ private theorem prime3459324563 : Nat.Prime 3459324563 := by
     · exact prime1729662281
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime4353685067 : Nat.Prime 4353685067 := by
   apply check_sound (c := ⟨4353685067, 2, [2, 2176842533]⟩) (verified := [2, 2176842533])
   · intro q hq
@@ -1822,8 +1567,6 @@ private theorem prime4353685067 : Nat.Prime 4353685067 := by
     · exact prime2176842533
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime4444444429 : Nat.Prime 4444444429 := by
   apply check_sound (c := ⟨4444444429, 6, [2, 2, 3, 370370369]⟩) (verified := [2, 3, 370370369])
   · intro q hq
@@ -1834,8 +1577,6 @@ private theorem prime4444444429 : Nat.Prime 4444444429 := by
     · exact prime370370369
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime8816318281 : Nat.Prime 8816318281 := by
   apply check_sound (c := ⟨8816318281, 38, [2, 2, 2, 3, 3, 5, 7, 11, 47, 67, 101]⟩) (verified := [2, 3, 5, 7, 11, 47, 67, 101])
   · intro q hq
@@ -1851,8 +1592,6 @@ private theorem prime8816318281 : Nat.Prime 8816318281 := by
     · exact prime101
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime14693936119 : Nat.Prime 14693936119 := by
   apply check_sound (c := ⟨14693936119, 6, [2, 3, 2448989353]⟩) (verified := [2, 3, 2448989353])
   · intro q hq
@@ -1863,8 +1602,6 @@ private theorem prime14693936119 : Nat.Prime 14693936119 := by
     · exact prime2448989353
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime38857146101 : Nat.Prime 38857146101 := by
   apply check_sound (c := ⟨38857146101, 10, [2, 2, 5, 5, 53, 7331537]⟩) (verified := [2, 5, 53, 7331537])
   · intro q hq
@@ -1876,8 +1613,6 @@ private theorem prime38857146101 : Nat.Prime 38857146101 := by
     · exact prime7331537
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime44444444413 : Nat.Prime 44444444413 := by
   apply check_sound (c := ⟨44444444413, 2, [2, 2, 3, 59, 62774639]⟩) (verified := [2, 3, 59, 62774639])
   · intro q hq
@@ -1889,8 +1624,6 @@ private theorem prime44444444413 : Nat.Prime 44444444413 := by
     · exact prime62774639
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime47281323877 : Nat.Prime 47281323877 := by
   apply check_sound (c := ⟨47281323877, 2, [2, 2, 3, 31, 6659, 19087]⟩) (verified := [2, 3, 31, 6659, 19087])
   · intro q hq
@@ -1903,8 +1636,6 @@ private theorem prime47281323877 : Nat.Prime 47281323877 := by
     · exact prime19087
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime60633621343 : Nat.Prime 60633621343 := by
   apply check_sound (c := ⟨60633621343, 3, [2, 3, 3, 7, 1193, 403369]⟩) (verified := [2, 3, 7, 1193, 403369])
   · intro q hq
@@ -1917,8 +1648,6 @@ private theorem prime60633621343 : Nat.Prime 60633621343 := by
     · exact prime403369
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime156732662413 : Nat.Prime 156732662413 := by
   apply check_sound (c := ⟨156732662413, 2, [2, 2, 3, 3, 4353685067]⟩) (verified := [2, 3, 4353685067])
   · intro q hq
@@ -1929,8 +1658,6 @@ private theorem prime156732662413 : Nat.Prime 156732662413 := by
     · exact prime4353685067
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime176995895023 : Nat.Prime 176995895023 := by
   apply check_sound (c := ⟨176995895023, 3, [2, 3, 3, 263, 37388233]⟩) (verified := [2, 3, 263, 37388233])
   · intro q hq
@@ -1942,8 +1669,6 @@ private theorem prime176995895023 : Nat.Prime 176995895023 := by
     · exact prime37388233
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime221464703407 : Nat.Prime 221464703407 := by
   apply check_sound (c := ⟨221464703407, 3, [2, 3, 89, 163, 2544343]⟩) (verified := [2, 3, 89, 163, 2544343])
   · intro q hq
@@ -1956,8 +1681,6 @@ private theorem prime221464703407 : Nat.Prime 221464703407 := by
     · exact prime2544343
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444444193 : Nat.Prime 444444444193 := by
   apply check_sound (c := ⟨444444444193, 5, [2, 2, 2, 2, 2, 3, 7, 661375661]⟩) (verified := [2, 3, 7, 661375661])
   · intro q hq
@@ -1969,8 +1692,6 @@ private theorem prime444444444193 : Nat.Prime 444444444193 := by
     · exact prime661375661
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime747214105609 : Nat.Prime 747214105609 := by
   apply check_sound (c := ⟨747214105609, 14, [2, 2, 2, 3, 3, 3, 3459324563]⟩) (verified := [2, 3, 3459324563])
   · intro q hq
@@ -1981,8 +1702,6 @@ private theorem prime747214105609 : Nat.Prime 747214105609 := by
     · exact prime3459324563
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime4444444444277 : Nat.Prime 4444444444277 := by
   apply check_sound (c := ⟨4444444444277, 2, [2, 2, 64591, 17202259]⟩) (verified := [2, 64591, 17202259])
   · intro q hq
@@ -1993,8 +1712,6 @@ private theorem prime4444444444277 : Nat.Prime 4444444444277 := by
     · exact prime17202259
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime4444444444439 : Nat.Prime 4444444444439 := by
   apply check_sound (c := ⟨4444444444439, 17, [2, 47, 47281323877]⟩) (verified := [2, 47, 47281323877])
   · intro q hq
@@ -2005,8 +1722,6 @@ private theorem prime4444444444439 : Nat.Prime 4444444444439 := by
     · exact prime47281323877
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime9561604050301 : Nat.Prime 9561604050301 := by
   apply check_sound (c := ⟨9561604050301, 2, [2, 2, 3, 5, 5, 331, 347, 277493]⟩) (verified := [2, 3, 5, 331, 347, 277493])
   · intro q hq
@@ -2020,8 +1735,6 @@ private theorem prime9561604050301 : Nat.Prime 9561604050301 := by
     · exact prime277493
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime44444444444353 : Nat.Prime 44444444444353 := by
   apply check_sound (c := ⟨44444444444353, 5, [2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 43, 199381121]⟩) (verified := [2, 3, 43, 199381121])
   · intro q hq
@@ -2033,8 +1746,6 @@ private theorem prime44444444444353 : Nat.Prime 44444444444353 := by
     · exact prime199381121
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime85663287402503 : Nat.Prime 85663287402503 := by
   apply check_sound (c := ⟨85663287402503, 5, [2, 2306587, 18569273]⟩) (verified := [2, 2306587, 18569273])
   · intro q hq
@@ -2045,8 +1756,6 @@ private theorem prime85663287402503 : Nat.Prime 85663287402503 := by
     · exact prime18569273
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444444444107 : Nat.Prime 444444444444107 := by
   apply check_sound (c := ⟨444444444444107, 2, [2, 127, 5503, 317968613]⟩) (verified := [2, 127, 5503, 317968613])
   · intro q hq
@@ -2058,8 +1767,6 @@ private theorem prime444444444444107 : Nat.Prime 444444444444107 := by
     · exact prime317968613
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444444444191 : Nat.Prime 444444444444191 := by
   apply check_sound (c := ⟨444444444444191, 7, [2, 5, 733, 60633621343]⟩) (verified := [2, 5, 733, 60633621343])
   · intro q hq
@@ -2071,8 +1778,6 @@ private theorem prime444444444444191 : Nat.Prime 444444444444191 := by
     · exact prime60633621343
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444444444359 : Nat.Prime 444444444444359 := by
   apply check_sound (c := ⟨444444444444359, 7, [2, 317, 587, 1194235901]⟩) (verified := [2, 317, 587, 1194235901])
   · intro q hq
@@ -2084,8 +1789,6 @@ private theorem prime444444444444359 : Nat.Prime 444444444444359 := by
     · exact prime1194235901
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444444444379 : Nat.Prime 444444444444379 := by
   apply check_sound (c := ⟨444444444444379, 13, [2, 3, 7, 29, 6689, 54551789]⟩) (verified := [2, 3, 7, 29, 6689, 54551789])
   · intro q hq
@@ -2099,8 +1802,6 @@ private theorem prime444444444444379 : Nat.Prime 444444444444379 := by
     · exact prime54551789
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444444444521 : Nat.Prime 444444444444521 := by
   apply check_sound (c := ⟨444444444444521, 3, [2, 2, 2, 5, 13, 95003, 8996567]⟩) (verified := [2, 5, 13, 95003, 8996567])
   · intro q hq
@@ -2113,8 +1814,6 @@ private theorem prime444444444444521 : Nat.Prime 444444444444521 := by
     · exact prime8996567
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime4357298474945531 : Nat.Prime 4357298474945531 := by
   apply check_sound (c := ⟨4357298474945531, 2, [2, 5, 97, 151, 22777, 1306087]⟩) (verified := [2, 5, 97, 151, 22777, 1306087])
   · intro q hq
@@ -2128,8 +1827,6 @@ private theorem prime4357298474945531 : Nat.Prime 4357298474945531 := by
     · exact prime1306087
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime44444444444444411 : Nat.Prime 44444444444444411 := by
   apply check_sound (c := ⟨44444444444444411, 2, [2, 5, 6823, 62081, 10492607]⟩) (verified := [2, 5, 6823, 62081, 10492607])
   · intro q hq
@@ -2142,8 +1839,6 @@ private theorem prime44444444444444411 : Nat.Prime 44444444444444411 := by
     · exact prime10492607
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime82304526748971193 : Nat.Prime 82304526748971193 := by
   apply check_sound (c := ⟨82304526748971193, 11, [2, 2, 2, 3, 379, 70937, 127555871]⟩) (verified := [2, 3, 379, 70937, 127555871])
   · intro q hq
@@ -2156,8 +1851,6 @@ private theorem prime82304526748971193 : Nat.Prime 82304526748971193 := by
     · exact prime127555871
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime123251371171504283 : Nat.Prime 123251371171504283 := by
   apply check_sound (c := ⟨123251371171504283, 5, [2, 7, 37, 647, 1091, 5279, 63853]⟩) (verified := [2, 7, 37, 647, 1091, 5279, 63853])
   · intro q hq
@@ -2172,8 +1865,6 @@ private theorem prime123251371171504283 : Nat.Prime 123251371171504283 := by
     · exact prime63853
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444444444444163 : Nat.Prime 444444444444444163 := by
   apply check_sound (c := ⟨444444444444444163, 2, [2, 3, 17, 4357298474945531]⟩) (verified := [2, 3, 17, 4357298474945531])
   · intro q hq
@@ -2185,8 +1876,6 @@ private theorem prime444444444444444163 : Nat.Prime 444444444444444163 := by
     · exact prime4357298474945531
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444444444444419 : Nat.Prime 444444444444444419 := by
   apply check_sound (c := ⟨444444444444444419, 2, [2, 13, 22877, 747214105609]⟩) (verified := [2, 13, 22877, 747214105609])
   · intro q hq
@@ -2198,8 +1887,6 @@ private theorem prime444444444444444419 : Nat.Prime 444444444444444419 := by
     · exact prime747214105609
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime837879646709836529 : Nat.Prime 837879646709836529 := by
   apply check_sound (c := ⟨837879646709836529, 3, [2, 2, 2, 2, 7, 223, 12041, 2786096783]⟩) (verified := [2, 7, 223, 12041, 2786096783])
   · intro q hq
@@ -2212,8 +1899,6 @@ private theorem prime837879646709836529 : Nat.Prime 837879646709836529 := by
     · exact prime2786096783
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime7407407407407407371 : Nat.Prime 7407407407407407371 := by
   apply check_sound (c := ⟨7407407407407407371, 2, [2, 3, 3, 5, 82304526748971193]⟩) (verified := [2, 3, 5, 82304526748971193])
   · intro q hq
@@ -2225,8 +1910,6 @@ private theorem prime7407407407407407371 : Nat.Prime 7407407407407407371 := by
     · exact prime82304526748971193
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime12630191664300899411 : Nat.Prime 12630191664300899411 := by
   apply check_sound (c := ⟨12630191664300899411, 2, [2, 5, 53, 134639, 176995895023]⟩) (verified := [2, 5, 53, 134639, 176995895023])
   · intro q hq
@@ -2239,8 +1922,6 @@ private theorem prime12630191664300899411 : Nat.Prime 12630191664300899411 := by
     · exact prime176995895023
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime44444444444444444227 : Nat.Prime 44444444444444444227 := by
   apply check_sound (c := ⟨44444444444444444227, 2, [2, 3, 7407407407407407371]⟩) (verified := [2, 3, 7407407407407407371])
   · intro q hq
@@ -2251,8 +1932,6 @@ private theorem prime44444444444444444227 : Nat.Prime 44444444444444444227 := by
     · exact prime7407407407407407371
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime74074074074074074061 : Nat.Prime 74074074074074074061 := by
   apply check_sound (c := ⟨74074074074074074061, 6, [2, 2, 3, 3, 5, 397, 21783197, 47586263]⟩) (verified := [2, 3, 5, 397, 21783197, 47586263])
   · intro q hq
@@ -2266,8 +1945,6 @@ private theorem prime74074074074074074061 : Nat.Prime 74074074074074074061 := by
     · exact prime47586263
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444444444444444367 : Nat.Prime 444444444444444444367 := by
   apply check_sound (c := ⟨444444444444444444367, 5, [2, 3, 74074074074074074061]⟩) (verified := [2, 3, 74074074074074074061])
   · intro q hq
@@ -2278,8 +1955,6 @@ private theorem prime444444444444444444367 : Nat.Prime 444444444444444444367 := 
     · exact prime74074074074074074061
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444444444444444499 : Nat.Prime 444444444444444444499 := by
   apply check_sound (c := ⟨444444444444444444499, 2, [2, 3, 601, 123251371171504283]⟩) (verified := [2, 3, 601, 123251371171504283])
   · intro q hq
@@ -2291,8 +1966,6 @@ private theorem prime444444444444444444499 : Nat.Prime 444444444444444444499 := 
     · exact prime123251371171504283
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime979028123335527668987 : Nat.Prime 979028123335527668987 := by
   apply check_sound (c := ⟨979028123335527668987, 2, [2, 11, 10831, 466033, 8816318281]⟩) (verified := [2, 11, 10831, 466033, 8816318281])
   · intro q hq
@@ -2305,8 +1978,6 @@ private theorem prime979028123335527668987 : Nat.Prime 979028123335527668987 := 
     · exact prime8816318281
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime2688239016320459193901 : Nat.Prime 2688239016320459193901 := by
   apply check_sound (c := ⟨2688239016320459193901, 14, [2, 2, 3, 3, 5, 5, 7, 7, 11, 61, 1601, 58913, 963173]⟩) (verified := [2, 3, 5, 7, 11, 61, 1601, 58913, 963173])
   · intro q hq
@@ -2323,8 +1994,6 @@ private theorem prime2688239016320459193901 : Nat.Prime 2688239016320459193901 :
     · exact prime963173
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime55555555555555555555529 : Nat.Prime 55555555555555555555529 := by
   apply check_sound (c := ⟨55555555555555555555529, 3, [2, 2, 2, 11, 224449, 9001033, 312489043]⟩) (verified := [2, 11, 224449, 9001033, 312489043])
   · intro q hq
@@ -2337,8 +2006,6 @@ private theorem prime55555555555555555555529 : Nat.Prime 55555555555555555555529
     · exact prime312489043
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444444444444444444233 : Nat.Prime 444444444444444444444233 := by
   apply check_sound (c := ⟨444444444444444444444233, 3, [2, 2, 2, 55555555555555555555529]⟩) (verified := [2, 55555555555555555555529])
   · intro q hq
@@ -2348,8 +2015,6 @@ private theorem prime444444444444444444444233 : Nat.Prime 4444444444444444444442
     · exact prime55555555555555555555529
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime1204331079311565718867649 : Nat.Prime 1204331079311565718867649 := by
   apply check_sound (c := ⟨1204331079311565718867649, 3, [2, 2, 2, 2, 2, 2, 7, 2688239016320459193901]⟩) (verified := [2, 7, 2688239016320459193901])
   · intro q hq
@@ -2360,8 +2025,6 @@ private theorem prime1204331079311565718867649 : Nat.Prime 120433107931156571886
     · exact prime2688239016320459193901
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime1157732320042840206797500656731 : Nat.Prime 1157732320042840206797500656731 := by
   apply check_sound (c := ⟨1157732320042840206797500656731, 2, [2, 5, 13, 1489, 259213, 269351, 85663287402503]⟩) (verified := [2, 5, 13, 1489, 259213, 269351, 85663287402503])
   · intro q hq
@@ -2376,8 +2039,6 @@ private theorem prime1157732320042840206797500656731 : Nat.Prime 115773232004284
     · exact prime85663287402503
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime4059649956478082281296450011533 : Nat.Prime 4059649956478082281296450011533 := by
   apply check_sound (c := ⟨4059649956478082281296450011533, 2, [2, 2, 3, 3, 11, 11, 19, 43, 683, 3313, 3889, 469823, 275908007]⟩) (verified := [2, 3, 11, 19, 43, 683, 3313, 3889, 469823, 275908007])
   · intro q hq
@@ -2395,8 +2056,6 @@ private theorem prime4059649956478082281296450011533 : Nat.Prime 405964995647808
     · exact prime275908007
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime6946393920257041240785003940387 : Nat.Prime 6946393920257041240785003940387 := by
   apply check_sound (c := ⟨6946393920257041240785003940387, 2, [2, 3, 1157732320042840206797500656731]⟩) (verified := [2, 3, 1157732320042840206797500656731])
   · intro q hq
@@ -2407,8 +2066,6 @@ private theorem prime6946393920257041240785003940387 : Nat.Prime 694639392025704
     · exact prime1157732320042840206797500656731
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime8028302206258124902589770822609 : Nat.Prime 8028302206258124902589770822609 := by
   apply check_sound (c := ⟨8028302206258124902589770822609, 19, [2, 2, 2, 2, 3, 3, 3, 13, 1187, 1204331079311565718867649]⟩) (verified := [2, 3, 13, 1187, 1204331079311565718867649])
   · intro q hq
@@ -2421,8 +2078,6 @@ private theorem prime8028302206258124902589770822609 : Nat.Prime 802830220625812
     · exact prime1204331079311565718867649
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444444444444444444444444444444444509 : Nat.Prime 444444444444444444444444444444444444509 := by
   apply check_sound (c := ⟨444444444444444444444444444444444444509, 2, [2, 2, 29, 59, 21727, 490769207, 38857146101, 156732662413]⟩) (verified := [2, 29, 59, 21727, 490769207, 38857146101, 156732662413])
   · intro q hq
@@ -2437,8 +2092,6 @@ private theorem prime444444444444444444444444444444444444509 : Nat.Prime 4444444
     · exact prime156732662413
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444444444444444444444444444444444444541 : Nat.Prime 444444444444444444444444444444444444444541 := by
   apply check_sound (c := ⟨444444444444444444444444444444444444444541, 13, [2, 2, 3, 5, 157, 35315257, 1364611543, 979028123335527668987]⟩) (verified := [2, 3, 5, 157, 35315257, 1364611543, 979028123335527668987])
   · intro q hq
@@ -2453,8 +2106,6 @@ private theorem prime444444444444444444444444444444444444444541 : Nat.Prime 4444
     · exact prime979028123335527668987
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444444444444444444444444444444444444444223 : Nat.Prime 444444444444444444444444444444444444444444223 := by
   apply check_sound (c := ⟨444444444444444444444444444444444444444444223, 5, [2, 3, 37, 139, 1361, 837879646709836529, 12630191664300899411]⟩) (verified := [2, 3, 37, 139, 1361, 837879646709836529, 12630191664300899411])
   · intro q hq
@@ -2469,8 +2120,6 @@ private theorem prime444444444444444444444444444444444444444444223 : Nat.Prime 4
     · exact prime12630191664300899411
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444444444444444444444444444444444444444444137 : Nat.Prime 444444444444444444444444444444444444444444444137 := by
   apply check_sound (c := ⟨444444444444444444444444444444444444444444444137, 5, [2, 2, 2, 7, 7, 11, 67, 221464703407, 6946393920257041240785003940387]⟩) (verified := [2, 7, 11, 67, 221464703407, 6946393920257041240785003940387])
   · intro q hq
@@ -2484,8 +2133,6 @@ private theorem prime444444444444444444444444444444444444444444444137 : Nat.Prim
     · exact prime6946393920257041240785003940387
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime9259259259259259259259259259259259259259259259259 : Nat.Prime 9259259259259259259259259259259259259259259259259 := by
   apply check_sound (c := ⟨9259259259259259259259259259259259259259259259259, 2, [2, 3, 25870109, 14693936119, 4059649956478082281296450011533]⟩) (verified := [2, 3, 25870109, 14693936119, 4059649956478082281296450011533])
   · intro q hq
@@ -2498,8 +2145,6 @@ private theorem prime9259259259259259259259259259259259259259259259259 : Nat.Pri
     · exact prime4059649956478082281296450011533
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime444444444444444444444444444444444444444444444444433 : Nat.Prime 444444444444444444444444444444444444444444444444433 := by
   apply check_sound (c := ⟨444444444444444444444444444444444444444444444444433, 5, [2, 2, 2, 2, 3, 9259259259259259259259259259259259259259259259259]⟩) (verified := [2, 3, 9259259259259259259259259259259259259259259259259])
   · intro q hq
@@ -2510,8 +2155,6 @@ private theorem prime444444444444444444444444444444444444444444444444433 : Nat.P
     · exact prime9259259259259259259259259259259259259259259259259
   · decide +kernel
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 20000000 in
 private theorem prime44444444444444444444444444444444444444444444444444431 : Nat.Prime 44444444444444444444444444444444444444444444444444431 := by
   apply check_sound (c := ⟨44444444444444444444444444444444444444444444444444431, 6, [2, 3, 3, 5, 6433103, 9561604050301, 8028302206258124902589770822609]⟩) (verified := [2, 3, 5, 6433103, 9561604050301, 8028302206258124902589770822609])
   · intro q hq
@@ -2736,8 +2379,6 @@ private theorem count99 : Nat.count Nat.Prime 523 = 98 :=
 private theorem count100 : Nat.count Nat.Prime 541 = 99 :=
   count_step (p := 523) (d := 18) count99 (by decide +kernel)
 
-set_option maxHeartbeats 5000000 in
-set_option maxRecDepth 10000 in
 private theorem block4 (n : ℕ) (lo : 4 ≤ n) (hi : n ≤ 13) :
     S_oeis_a114786.HasPrime n := by
   interval_cases n
@@ -2762,8 +2403,6 @@ private theorem block4 (n : ℕ) (lo : 4 ≤ n) (hi : n ≤ 13) :
   · exact witness 13 41 2 4441 (by norm_num) count13
       (by decide) (by decide +kernel) (by norm_num)
 
-set_option maxHeartbeats 5000000 in
-set_option maxRecDepth 10000 in
 private theorem block14 (n : ℕ) (lo : 14 ≤ n) (hi : n ≤ 23) :
     S_oeis_a114786.HasPrime n := by
   interval_cases n
@@ -2788,8 +2427,6 @@ private theorem block14 (n : ℕ) (lo : 14 ≤ n) (hi : n ≤ 23) :
   · exact witness 23 83 2 4483 (by norm_num) count23
       (by decide) (by decide +kernel) (by norm_num)
 
-set_option maxHeartbeats 5000000 in
-set_option maxRecDepth 10000 in
 private theorem block24 (n : ℕ) (lo : 24 ≤ n) (hi : n ≤ 33) :
     S_oeis_a114786.HasPrime n := by
   interval_cases n
@@ -2814,8 +2451,6 @@ private theorem block24 (n : ℕ) (lo : 24 ≤ n) (hi : n ≤ 33) :
   · exact witness 33 137 45 444444444444444444444444444444444444444444444137 (by norm_num) count33
       (by decide) (by decide +kernel) prime444444444444444444444444444444444444444444444137
 
-set_option maxHeartbeats 5000000 in
-set_option maxRecDepth 10000 in
 private theorem block34 (n : ℕ) (lo : 34 ≤ n) (hi : n ≤ 43) :
     S_oeis_a114786.HasPrime n := by
   interval_cases n
@@ -2840,8 +2475,6 @@ private theorem block34 (n : ℕ) (lo : 34 ≤ n) (hi : n ≤ 43) :
   · exact witness 43 191 12 444444444444191 (by norm_num) count43
       (by decide) (by decide +kernel) prime444444444444191
 
-set_option maxHeartbeats 5000000 in
-set_option maxRecDepth 10000 in
 private theorem block44 (n : ℕ) (lo : 44 ≤ n) (hi : n ≤ 53) :
     S_oeis_a114786.HasPrime n := by
   interval_cases n
@@ -2866,8 +2499,6 @@ private theorem block44 (n : ℕ) (lo : 44 ≤ n) (hi : n ≤ 53) :
   · exact witness 53 241 1 4241 (by norm_num) count53
       (by decide) (by decide +kernel) (by norm_num)
 
-set_option maxHeartbeats 5000000 in
-set_option maxRecDepth 10000 in
 private theorem block54 (n : ℕ) (lo : 54 ≤ n) (hi : n ≤ 63) :
     S_oeis_a114786.HasPrime n := by
   interval_cases n
@@ -2892,8 +2523,6 @@ private theorem block54 (n : ℕ) (lo : 54 ≤ n) (hi : n ≤ 63) :
   · exact witness 63 307 3 444307 (by norm_num) count63
       (by decide) (by decide +kernel) prime444307
 
-set_option maxHeartbeats 5000000 in
-set_option maxRecDepth 10000 in
 private theorem block64 (n : ℕ) (lo : 64 ≤ n) (hi : n ≤ 73) :
     S_oeis_a114786.HasPrime n := by
   interval_cases n
@@ -2918,8 +2547,6 @@ private theorem block64 (n : ℕ) (lo : 64 ≤ n) (hi : n ≤ 73) :
   · exact witness 73 367 18 444444444444444444367 (by norm_num) count73
       (by decide) (by decide +kernel) prime444444444444444444367
 
-set_option maxHeartbeats 5000000 in
-set_option maxRecDepth 10000 in
 private theorem block74 (n : ℕ) (lo : 74 ≤ n) (hi : n ≤ 83) :
     S_oeis_a114786.HasPrime n := by
   interval_cases n
@@ -2944,8 +2571,6 @@ private theorem block74 (n : ℕ) (lo : 74 ≤ n) (hi : n ≤ 83) :
   · exact witness 83 431 50 44444444444444444444444444444444444444444444444444431 (by norm_num) count83
       (by decide) (by decide +kernel) prime44444444444444444444444444444444444444444444444444431
 
-set_option maxHeartbeats 5000000 in
-set_option maxRecDepth 10000 in
 private theorem block84 (n : ℕ) (lo : 84 ≤ n) (hi : n ≤ 93) :
     S_oeis_a114786.HasPrime n := by
   interval_cases n
@@ -2970,8 +2595,6 @@ private theorem block84 (n : ℕ) (lo : 84 ≤ n) (hi : n ≤ 93) :
   · exact witness 93 487 3 444487 (by norm_num) count93
       (by decide) (by decide +kernel) prime444487
 
-set_option maxHeartbeats 5000000 in
-set_option maxRecDepth 10000 in
 private theorem block94 (n : ℕ) (lo : 94 ≤ n) (hi : n ≤ 100) :
     S_oeis_a114786.HasPrime n := by
   interval_cases n
@@ -3008,3 +2631,6 @@ theorem bounded : R_oeis_a114786_R1.H1 := by
 end OMA.A114786Certificate
 
 theorem OMA.solution : OMA.R_oeis_a114786_R1.H1 := OMA.A114786Certificate.bounded
+
+end
+end
