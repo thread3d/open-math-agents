@@ -1,4 +1,9 @@
 import OMAStatements.S_oeis_a237598
+set_option maxHeartbeats 0 in
+section
+set_option maxRecDepth 100000 in
+section
+
 
 namespace OMA.A237598Certificate
 
@@ -68,8 +73,6 @@ def ps : List ℕ := [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53
   2749, 2753, 2767, 2777, 2789, 2791, 2797, 2801, 2803, 2819, 2833, 2837, 2843, 2851, 2857, 2861, 2879, 2887, 2897, 2903,
   2909, 2917, 2927, 2939, 2953, 2957, 2963, 2969, 2971, 2999, 3001]
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem ps_good : ∀ p ∈ ps, 2 ≤ p ∧ 94144 + p ≤ p * 2 ^ fuel p := by
   decide +kernel
 
@@ -95,7 +98,6 @@ theorem maskOf_testBit (l : List ℕ) (q : ℕ) :
 
 def psMask : ℕ := 0x28000000a08220008008020208200808000220808220008000a20a00200800220200a00828808228820808a00800200220200028008000020a08808020000800000220808008220008208008220a20800208828200000a00220820228000808a00020208800000800020200a20a00028008028a00208020008028020808a20808200000a00028000208200200a28820008000808008020028820000820820200a00200a20000028820000200828228220008808808220800808008008228a00800828808228800200800020208200000000828008a20a08a00008020020a08220020208200808028000020820208228800020a00a00828028220020808208800208220200808800008a20008a20008028a00a00200800220220808820808020200808220028208a00800a20828208020a08200820000a00208808808008a20208828028020220208820808228020800228800200a20a08208028228800800a28028208820a00a08800228a20208828828208a20a08a28ac
 
-set_option maxRecDepth 100000 in
 theorem psMask_eq : maskOf ps = psMask := by
   decide +kernel
 
@@ -139,7 +141,6 @@ theorem covOK_spec (n : ℕ) (h : covOK n = true) :
         exact h1
       · exact Or.inr (smallFactor_spec q 56 h1)
 
-set_option maxRecDepth 100000 in
 theorem cov3010 : covOK 3010 = true := by
   decide +kernel
 
@@ -275,8 +276,6 @@ theorem count_shift (m a b : ℕ) :
 
 def byteZeros (x : ℕ) : ℕ := (0x112122312232334122323342334344512232334233434452334344534454556122323342334344523343445344545562334344534454556344545564556566712232334233434452334344534454556233434453445455634454556455656672334344534454556344545564556566734454556455656674556566756676778 >>> (4 * x)) % 16
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 10000 in
 theorem byteZeros_check : ∀ x ∈ List.range 256,
     byteZeros x = Nat.count (fun i => x.testBit i = false) 8 := by
   decide +kernel
@@ -388,7 +387,6 @@ theorem check_spec (rs : List ℕ) (m c e : ℕ) (h : check m c rs e = true) :
         rw [show 1471 * j = 1471 + 1471 * (j - 1) by omega, count_shift]
         omega
 
-set_option maxRecDepth 100000 in
 theorem chunk_spec (k0 : ℕ) (rs : List ℕ) (c e : ℕ)
     (hprev : Nat.primeCounting (k0 * 1471) = c)
     (hlen : 1471 * rs.length ≤ 94144)
@@ -430,7 +428,6 @@ theorem primeCounting_of_zeroCount (n c : ℕ) (hn : n ≤ 94144)
   intro i hi
   exact (sieve_spec 1 n i (by omega) hn hi (by omega)).symm
 
-set_option maxRecDepth 100000 in
 theorem zc12301 : zeroCount (sieve 1 12301) 12301 = 1471 := by
   decide +kernel
 
@@ -453,13 +450,9 @@ def roots0 : List ℕ := [43, 58, 69, 78, 86, 93, 100, 106, 112, 117, 122, 127, 
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check0 : check (sieve (0 * 1471 + 1) (1471 * roots0.length)) 0 roots0 9082 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk0 : Nat.primeCounting (64 * 1471) = 9082 ∧
     ∀ k, 0 < k → k ≤ 64 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -472,13 +465,9 @@ def roots1 : List ℕ := [271, 273, 275, 277, 278, 280, 282, 284, 286, 287, 289,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check1 : check (sieve (64 * 1471 + 1) (1471 * roots1.length)) 9082 roots1 17019 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk1 : Nat.primeCounting (128 * 1471) = 17019 ∧
     ∀ k, 64 < k → k ≤ 128 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -491,13 +480,9 @@ def roots2 : List ℕ := [370, 371, 372, 374, 375, 376, 378, 379, 380, 381, 383,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check2 : check (sieve (128 * 1471 + 1) (1471 * roots2.length)) 17019 roots2 24639 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk2 : Nat.primeCounting (192 * 1471) = 24639 ∧
     ∀ k, 128 < k → k ≤ 192 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -510,13 +495,9 @@ def roots3 : List ℕ := [444, 446, 447, 447, 449, 450, 451, 452, 453, 454, 455,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check3 : check (sieve (192 * 1471 + 1) (1471 * roots3.length)) 24639 roots3 32029 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk3 : Nat.primeCounting (256 * 1471) = 32029 ∧
     ∀ k, 192 < k → k ≤ 256 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -529,13 +510,9 @@ def roots4 : List ℕ := [507, 508, 508, 509, 510, 511, 512, 513, 514, 515, 516,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check4 : check (sieve (256 * 1471 + 1) (1471 * roots4.length)) 32029 roots4 39288 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk4 : Nat.primeCounting (320 * 1471) = 39288 ∧
     ∀ k, 256 < k → k ≤ 320 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -548,13 +525,9 @@ def roots5 : List ℕ := [561, 562, 563, 563, 564, 565, 566, 567, 567, 568, 569,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check5 : check (sieve (320 * 1471 + 1) (1471 * roots5.length)) 39288 roots5 46433 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk5 : Nat.primeCounting (384 * 1471) = 46433 ∧
     ∀ k, 320 < k → k ≤ 384 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -567,13 +540,9 @@ def roots6 : List ℕ := [610, 610, 611, 612, 613, 613, 614, 615, 616, 616, 617,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check6 : check (sieve (384 * 1471 + 1) (1471 * roots6.length)) 46433 roots6 53491 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk6 : Nat.primeCounting (448 * 1471) = 53491 ∧
     ∀ k, 384 < k → k ≤ 448 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -586,13 +555,9 @@ def roots7 : List ℕ := [654, 655, 656, 656, 657, 658, 658, 659, 660, 660, 661,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check7 : check (sieve (448 * 1471 + 1) (1471 * roots7.length)) 53491 roots7 60475 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk7 : Nat.primeCounting (512 * 1471) = 60475 ∧
     ∀ k, 448 < k → k ≤ 512 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -605,13 +570,9 @@ def roots8 : List ℕ := [696, 696, 697, 698, 698, 699, 699, 700, 701, 701, 702,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check8 : check (sieve (512 * 1471 + 1) (1471 * roots8.length)) 60475 roots8 67424 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk8 : Nat.primeCounting (576 * 1471) = 67424 ∧
     ∀ k, 512 < k → k ≤ 576 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -624,13 +585,9 @@ def roots9 : List ℕ := [734, 735, 736, 736, 737, 737, 738, 739, 739, 740, 740,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check9 : check (sieve (576 * 1471 + 1) (1471 * roots9.length)) 67424 roots9 74293 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk9 : Nat.primeCounting (640 * 1471) = 74293 ∧
     ∀ k, 576 < k → k ≤ 640 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -643,13 +600,9 @@ def roots10 : List ℕ := [771, 772, 772, 773, 773, 774, 774, 775, 775, 776, 776
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check10 : check (sieve (640 * 1471 + 1) (1471 * roots10.length)) 74293 roots10 81102 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk10 : Nat.primeCounting (704 * 1471) = 81102 ∧
     ∀ k, 640 < k → k ≤ 704 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -662,13 +615,9 @@ def roots11 : List ℕ := [806, 806, 806, 807, 808, 808, 809, 809, 810, 810, 811
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check11 : check (sieve (704 * 1471 + 1) (1471 * roots11.length)) 81102 roots11 87864 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk11 : Nat.primeCounting (768 * 1471) = 87864 ∧
     ∀ k, 704 < k → k ≤ 768 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -681,13 +630,9 @@ def roots12 : List ℕ := [838, 839, 839, 840, 840, 841, 841, 842, 842, 843, 843
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check12 : check (sieve (768 * 1471 + 1) (1471 * roots12.length)) 87864 roots12 94615 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk12 : Nat.primeCounting (832 * 1471) = 94615 ∧
     ∀ k, 768 < k → k ≤ 832 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -700,13 +645,9 @@ def roots13 : List ℕ := [870, 871, 871, 871, 872, 872, 873, 873, 874, 874, 875
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check13 : check (sieve (832 * 1471 + 1) (1471 * roots13.length)) 94615 roots13 101297 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk13 : Nat.primeCounting (896 * 1471) = 101297 ∧
     ∀ k, 832 < k → k ≤ 896 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -719,13 +660,9 @@ def roots14 : List ℕ := [900, 901, 901, 902, 902, 903, 903, 903, 904, 904, 905
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check14 : check (sieve (896 * 1471 + 1) (1471 * roots14.length)) 101297 roots14 107960 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk14 : Nat.primeCounting (960 * 1471) = 107960 ∧
     ∀ k, 896 < k → k ≤ 960 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -738,13 +675,9 @@ def roots15 : List ℕ := [929, 930, 930, 931, 931, 931, 932, 932, 933, 933, 934
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check15 : check (sieve (960 * 1471 + 1) (1471 * roots15.length)) 107960 roots15 114625 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk15 : Nat.primeCounting (1024 * 1471) = 114625 ∧
     ∀ k, 960 < k → k ≤ 1024 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -757,13 +690,9 @@ def roots16 : List ℕ := [958, 958, 958, 959, 959, 960, 960, 961, 961, 961, 962
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check16 : check (sieve (1024 * 1471 + 1) (1471 * roots16.length)) 114625 roots16 121162 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk16 : Nat.primeCounting (1088 * 1471) = 121162 ∧
     ∀ k, 1024 < k → k ≤ 1088 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -776,13 +705,9 @@ def roots17 : List ℕ := [984, 985, 985, 986, 986, 987, 987, 987, 988, 988, 989
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check17 : check (sieve (1088 * 1471 + 1) (1471 * roots17.length)) 121162 roots17 127754 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk17 : Nat.primeCounting (1152 * 1471) = 127754 ∧
     ∀ k, 1088 < k → k ≤ 1152 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -795,13 +720,9 @@ def roots18 : List ℕ := [1011, 1011, 1012, 1012, 1013, 1013, 1013, 1014, 1014,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check18 : check (sieve (1152 * 1471 + 1) (1471 * roots18.length)) 127754 roots18 134282 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk18 : Nat.primeCounting (1216 * 1471) = 134282 ∧
     ∀ k, 1152 < k → k ≤ 1216 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -814,13 +735,9 @@ def roots19 : List ℕ := [1036, 1037, 1037, 1038, 1038, 1038, 1039, 1039, 1040,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check19 : check (sieve (1216 * 1471 + 1) (1471 * roots19.length)) 134282 roots19 140843 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk19 : Nat.primeCounting (1280 * 1471) = 140843 ∧
     ∀ k, 1216 < k → k ≤ 1280 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -833,13 +750,9 @@ def roots20 : List ℕ := [1061, 1062, 1062, 1063, 1063, 1063, 1064, 1064, 1064,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check20 : check (sieve (1280 * 1471 + 1) (1471 * roots20.length)) 140843 roots20 147327 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk20 : Nat.primeCounting (1344 * 1471) = 147327 ∧
     ∀ k, 1280 < k → k ≤ 1344 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -852,13 +765,9 @@ def roots21 : List ℕ := [1086, 1086, 1086, 1087, 1087, 1087, 1088, 1088, 1089,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check21 : check (sieve (1344 * 1471 + 1) (1471 * roots21.length)) 147327 roots21 153846 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk21 : Nat.primeCounting (1408 * 1471) = 153846 ∧
     ∀ k, 1344 < k → k ≤ 1408 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -871,13 +780,9 @@ def roots22 : List ℕ := [1109, 1110, 1110, 1110, 1111, 1111, 1111, 1112, 1112,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check22 : check (sieve (1408 * 1471 + 1) (1471 * roots22.length)) 153846 roots22 160316 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk22 : Nat.primeCounting (1472 * 1471) = 160316 ∧
     ∀ k, 1408 < k → k ≤ 1472 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -890,13 +795,9 @@ def roots23 : List ℕ := [1132, 1133, 1133, 1133, 1134, 1134, 1134, 1135, 1135,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check23 : check (sieve (1472 * 1471 + 1) (1471 * roots23.length)) 160316 roots23 166737 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk23 : Nat.primeCounting (1536 * 1471) = 166737 ∧
     ∀ k, 1472 < k → k ≤ 1536 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -909,13 +810,9 @@ def roots24 : List ℕ := [1155, 1155, 1155, 1156, 1156, 1157, 1157, 1157, 1158,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check24 : check (sieve (1536 * 1471 + 1) (1471 * roots24.length)) 166737 roots24 173114 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk24 : Nat.primeCounting (1600 * 1471) = 173114 ∧
     ∀ k, 1536 < k → k ≤ 1600 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -928,13 +825,9 @@ def roots25 : List ℕ := [1177, 1177, 1177, 1178, 1178, 1178, 1179, 1179, 1179,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check25 : check (sieve (1600 * 1471 + 1) (1471 * roots25.length)) 173114 roots25 179521 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk25 : Nat.primeCounting (1664 * 1471) = 179521 ∧
     ∀ k, 1600 < k → k ≤ 1664 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -947,13 +840,9 @@ def roots26 : List ℕ := [1198, 1199, 1199, 1199, 1200, 1200, 1200, 1201, 1201,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check26 : check (sieve (1664 * 1471 + 1) (1471 * roots26.length)) 179521 roots26 185913 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk26 : Nat.primeCounting (1728 * 1471) = 185913 ∧
     ∀ k, 1664 < k → k ≤ 1728 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -966,13 +855,9 @@ def roots27 : List ℕ := [1219, 1220, 1220, 1220, 1221, 1221, 1221, 1222, 1222,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check27 : check (sieve (1728 * 1471 + 1) (1471 * roots27.length)) 185913 roots27 192306 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk27 : Nat.primeCounting (1792 * 1471) = 192306 ∧
     ∀ k, 1728 < k → k ≤ 1792 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -985,13 +870,9 @@ def roots28 : List ℕ := [1240, 1240, 1241, 1241, 1241, 1242, 1242, 1242, 1243,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check28 : check (sieve (1792 * 1471 + 1) (1471 * roots28.length)) 192306 roots28 198673 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk28 : Nat.primeCounting (1856 * 1471) = 198673 ∧
     ∀ k, 1792 < k → k ≤ 1856 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1004,13 +885,9 @@ def roots29 : List ℕ := [1261, 1261, 1261, 1261, 1262, 1262, 1262, 1263, 1263,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check29 : check (sieve (1856 * 1471 + 1) (1471 * roots29.length)) 198673 roots29 205050 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk29 : Nat.primeCounting (1920 * 1471) = 205050 ∧
     ∀ k, 1856 < k → k ≤ 1920 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1023,13 +900,9 @@ def roots30 : List ℕ := [1281, 1281, 1281, 1281, 1282, 1282, 1282, 1283, 1283,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check30 : check (sieve (1920 * 1471 + 1) (1471 * roots30.length)) 205050 roots30 211345 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk30 : Nat.primeCounting (1984 * 1471) = 211345 ∧
     ∀ k, 1920 < k → k ≤ 1984 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1042,13 +915,9 @@ def roots31 : List ℕ := [1300, 1300, 1301, 1301, 1301, 1302, 1302, 1302, 1303,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check31 : check (sieve (1984 * 1471 + 1) (1471 * roots31.length)) 211345 roots31 217676 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk31 : Nat.primeCounting (2048 * 1471) = 217676 ∧
     ∀ k, 1984 < k → k ≤ 2048 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1061,13 +930,9 @@ def roots32 : List ℕ := [1319, 1320, 1320, 1320, 1321, 1321, 1321, 1321, 1322,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check32 : check (sieve (2048 * 1471 + 1) (1471 * roots32.length)) 217676 roots32 223943 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk32 : Nat.primeCounting (2112 * 1471) = 223943 ∧
     ∀ k, 2048 < k → k ≤ 2112 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1080,13 +945,9 @@ def roots33 : List ℕ := [1338, 1339, 1339, 1339, 1339, 1340, 1340, 1340, 1341,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check33 : check (sieve (2112 * 1471 + 1) (1471 * roots33.length)) 223943 roots33 230278 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk33 : Nat.primeCounting (2176 * 1471) = 230278 ∧
     ∀ k, 2112 < k → k ≤ 2176 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1099,13 +960,9 @@ def roots34 : List ℕ := [1357, 1357, 1358, 1358, 1358, 1359, 1359, 1359, 1359,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check34 : check (sieve (2176 * 1471 + 1) (1471 * roots34.length)) 230278 roots34 236585 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk34 : Nat.primeCounting (2240 * 1471) = 236585 ∧
     ∀ k, 2176 < k → k ≤ 2240 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1118,13 +975,9 @@ def roots35 : List ℕ := [1376, 1376, 1376, 1376, 1377, 1377, 1377, 1377, 1378,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check35 : check (sieve (2240 * 1471 + 1) (1471 * roots35.length)) 236585 roots35 242824 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk35 : Nat.primeCounting (2304 * 1471) = 242824 ∧
     ∀ k, 2240 < k → k ≤ 2304 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1137,13 +990,9 @@ def roots36 : List ℕ := [1394, 1394, 1394, 1394, 1395, 1395, 1395, 1395, 1396,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check36 : check (sieve (2304 * 1471 + 1) (1471 * roots36.length)) 242824 roots36 249053 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk36 : Nat.primeCounting (2368 * 1471) = 249053 ∧
     ∀ k, 2304 < k → k ≤ 2368 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1156,13 +1005,9 @@ def roots37 : List ℕ := [1411, 1412, 1412, 1412, 1412, 1413, 1413, 1413, 1413,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check37 : check (sieve (2368 * 1471 + 1) (1471 * roots37.length)) 249053 roots37 255231 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk37 : Nat.primeCounting (2432 * 1471) = 255231 ∧
     ∀ k, 2368 < k → k ≤ 2432 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1175,13 +1020,9 @@ def roots38 : List ℕ := [1429, 1429, 1429, 1430, 1430, 1430, 1430, 1431, 1431,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check38 : check (sieve (2432 * 1471 + 1) (1471 * roots38.length)) 255231 roots38 261488 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk38 : Nat.primeCounting (2496 * 1471) = 261488 ∧
     ∀ k, 2432 < k → k ≤ 2496 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1194,13 +1035,9 @@ def roots39 : List ℕ := [1446, 1446, 1447, 1447, 1447, 1448, 1448, 1448, 1448,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check39 : check (sieve (2496 * 1471 + 1) (1471 * roots39.length)) 261488 roots39 267738 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk39 : Nat.primeCounting (2560 * 1471) = 267738 ∧
     ∀ k, 2496 < k → k ≤ 2560 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1213,13 +1050,9 @@ def roots40 : List ℕ := [1463, 1464, 1464, 1464, 1464, 1465, 1465, 1465, 1465,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check40 : check (sieve (2560 * 1471 + 1) (1471 * roots40.length)) 267738 roots40 273966 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk40 : Nat.primeCounting (2624 * 1471) = 273966 ∧
     ∀ k, 2560 < k → k ≤ 2624 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1232,13 +1065,9 @@ def roots41 : List ℕ := [1480, 1480, 1481, 1481, 1481, 1482, 1482, 1482, 1482,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check41 : check (sieve (2624 * 1471 + 1) (1471 * roots41.length)) 273966 roots41 280177 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk41 : Nat.primeCounting (2688 * 1471) = 280177 ∧
     ∀ k, 2624 < k → k ≤ 2688 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1251,13 +1080,9 @@ def roots42 : List ℕ := [1497, 1497, 1497, 1498, 1498, 1498, 1498, 1499, 1499,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check42 : check (sieve (2688 * 1471 + 1) (1471 * roots42.length)) 280177 roots42 286368 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk42 : Nat.primeCounting (2752 * 1471) = 286368 ∧
     ∀ k, 2688 < k → k ≤ 2752 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1270,13 +1095,9 @@ def roots43 : List ℕ := [1513, 1514, 1514, 1514, 1514, 1515, 1515, 1515, 1515,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check43 : check (sieve (2752 * 1471 + 1) (1471 * roots43.length)) 286368 roots43 292503 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk43 : Nat.primeCounting (2816 * 1471) = 292503 ∧
     ∀ k, 2752 < k → k ≤ 2816 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1289,13 +1110,9 @@ def roots44 : List ℕ := [1529, 1530, 1530, 1530, 1530, 1531, 1531, 1531, 1531,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check44 : check (sieve (2816 * 1471 + 1) (1471 * roots44.length)) 292503 roots44 298707 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk44 : Nat.primeCounting (2880 * 1471) = 298707 ∧
     ∀ k, 2816 < k → k ≤ 2880 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1308,13 +1125,9 @@ def roots45 : List ℕ := [1546, 1546, 1546, 1546, 1547, 1547, 1547, 1547, 1548,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check45 : check (sieve (2880 * 1471 + 1) (1471 * roots45.length)) 298707 roots45 304832 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk45 : Nat.primeCounting (2944 * 1471) = 304832 ∧
     ∀ k, 2880 < k → k ≤ 2944 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1327,13 +1140,9 @@ def roots46 : List ℕ := [1561, 1562, 1562, 1562, 1562, 1563, 1563, 1563, 1563,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check46 : check (sieve (2944 * 1471 + 1) (1471 * roots46.length)) 304832 roots46 310977 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk46 : Nat.primeCounting (3008 * 1471) = 310977 ∧
     ∀ k, 2944 < k → k ≤ 3008 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1346,13 +1155,9 @@ def roots47 : List ℕ := [1577, 1577, 1578, 1578, 1578, 1578, 1578, 1579, 1579,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check47 : check (sieve (3008 * 1471 + 1) (1471 * roots47.length)) 310977 roots47 317169 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk47 : Nat.primeCounting (3072 * 1471) = 317169 ∧
     ∀ k, 3008 < k → k ≤ 3072 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1365,13 +1170,9 @@ def roots48 : List ℕ := [1593, 1593, 1593, 1593, 1594, 1594, 1594, 1594, 1595,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check48 : check (sieve (3072 * 1471 + 1) (1471 * roots48.length)) 317169 roots48 323313 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk48 : Nat.primeCounting (3136 * 1471) = 323313 ∧
     ∀ k, 3072 < k → k ≤ 3136 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1384,13 +1185,9 @@ def roots49 : List ℕ := [1608, 1608, 1608, 1609, 1609, 1609, 1609, 1610, 1610,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check49 : check (sieve (3136 * 1471 + 1) (1471 * roots49.length)) 323313 roots49 329428 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk49 : Nat.primeCounting (3200 * 1471) = 329428 ∧
     ∀ k, 3136 < k → k ≤ 3200 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1403,13 +1200,9 @@ def roots50 : List ℕ := [1623, 1623, 1624, 1624, 1624, 1624, 1625, 1625, 1625,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check50 : check (sieve (3200 * 1471 + 1) (1471 * roots50.length)) 329428 roots50 335528 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk50 : Nat.primeCounting (3264 * 1471) = 335528 ∧
     ∀ k, 3200 < k → k ≤ 3264 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1422,13 +1215,9 @@ def roots51 : List ℕ := [1638, 1638, 1639, 1639, 1639, 1639, 1639, 1640, 1640,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check51 : check (sieve (3264 * 1471 + 1) (1471 * roots51.length)) 335528 roots51 341686 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk51 : Nat.primeCounting (3328 * 1471) = 341686 ∧
     ∀ k, 3264 < k → k ≤ 3328 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1441,13 +1230,9 @@ def roots52 : List ℕ := [1653, 1653, 1654, 1654, 1654, 1654, 1654, 1655, 1655,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check52 : check (sieve (3328 * 1471 + 1) (1471 * roots52.length)) 341686 roots52 347846 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk52 : Nat.primeCounting (3392 * 1471) = 347846 ∧
     ∀ k, 3328 < k → k ≤ 3392 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1460,13 +1245,9 @@ def roots53 : List ℕ := [1668, 1668, 1668, 1669, 1669, 1669, 1669, 1669, 1670,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check53 : check (sieve (3392 * 1471 + 1) (1471 * roots53.length)) 347846 roots53 353920 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk53 : Nat.primeCounting (3456 * 1471) = 353920 ∧
     ∀ k, 3392 < k → k ≤ 3456 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1479,13 +1260,9 @@ def roots54 : List ℕ := [1682, 1683, 1683, 1683, 1683, 1684, 1684, 1684, 1684,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check54 : check (sieve (3456 * 1471 + 1) (1471 * roots54.length)) 353920 roots54 359988 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk54 : Nat.primeCounting (3520 * 1471) = 359988 ∧
     ∀ k, 3456 < k → k ≤ 3520 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1498,13 +1275,9 @@ def roots55 : List ℕ := [1697, 1697, 1697, 1697, 1698, 1698, 1698, 1698, 1699,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check55 : check (sieve (3520 * 1471 + 1) (1471 * roots55.length)) 359988 roots55 366112 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk55 : Nat.primeCounting (3584 * 1471) = 366112 ∧
     ∀ k, 3520 < k → k ≤ 3584 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1517,13 +1290,9 @@ def roots56 : List ℕ := [1711, 1711, 1712, 1712, 1712, 1712, 1712, 1713, 1713,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check56 : check (sieve (3584 * 1471 + 1) (1471 * roots56.length)) 366112 roots56 372170 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk56 : Nat.primeCounting (3648 * 1471) = 372170 ∧
     ∀ k, 3584 < k → k ≤ 3648 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1536,13 +1305,9 @@ def roots57 : List ℕ := [1725, 1725, 1726, 1726, 1726, 1726, 1727, 1727, 1727,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check57 : check (sieve (3648 * 1471 + 1) (1471 * roots57.length)) 372170 roots57 378256 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk57 : Nat.primeCounting (3712 * 1471) = 378256 ∧
     ∀ k, 3648 < k → k ≤ 3712 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1555,13 +1320,9 @@ def roots58 : List ℕ := [1739, 1740, 1740, 1740, 1740, 1740, 1741, 1741, 1741,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check58 : check (sieve (3712 * 1471 + 1) (1471 * roots58.length)) 378256 roots58 384269 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk58 : Nat.primeCounting (3776 * 1471) = 384269 ∧
     ∀ k, 3712 < k → k ≤ 3776 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1574,13 +1335,9 @@ def roots59 : List ℕ := [1753, 1753, 1753, 1754, 1754, 1754, 1754, 1755, 1755,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check59 : check (sieve (3776 * 1471 + 1) (1471 * roots59.length)) 384269 roots59 390293 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk59 : Nat.primeCounting (3840 * 1471) = 390293 ∧
     ∀ k, 3776 < k → k ≤ 3840 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1593,13 +1350,9 @@ def roots60 : List ℕ := [1767, 1767, 1767, 1767, 1768, 1768, 1768, 1768, 1768,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check60 : check (sieve (3840 * 1471 + 1) (1471 * roots60.length)) 390293 roots60 396359 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk60 : Nat.primeCounting (3904 * 1471) = 396359 ∧
     ∀ k, 3840 < k → k ≤ 3904 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1612,13 +1365,9 @@ def roots61 : List ℕ := [1780, 1781, 1781, 1781, 1781, 1781, 1782, 1782, 1782,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check61 : check (sieve (3904 * 1471 + 1) (1471 * roots61.length)) 396359 roots61 402352 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk61 : Nat.primeCounting (3968 * 1471) = 402352 ∧
     ∀ k, 3904 < k → k ≤ 3968 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1631,13 +1380,9 @@ def roots62 : List ℕ := [1794, 1794, 1794, 1794, 1795, 1795, 1795, 1795, 1796,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check62 : check (sieve (3968 * 1471 + 1) (1471 * roots62.length)) 402352 roots62 408461 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk62 : Nat.primeCounting (4032 * 1471) = 408461 ∧
     ∀ k, 3968 < k → k ≤ 4032 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1650,13 +1395,9 @@ def roots63 : List ℕ := [1807, 1808, 1808, 1808, 1808, 1808, 1809, 1809, 1809,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check63 : check (sieve (4032 * 1471 + 1) (1471 * roots63.length)) 408461 roots63 414493 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk63 : Nat.primeCounting (4096 * 1471) = 414493 ∧
     ∀ k, 4032 < k → k ≤ 4096 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1669,13 +1410,9 @@ def roots64 : List ℕ := [1821, 1821, 1821, 1821, 1822, 1822, 1822, 1822, 1822,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check64 : check (sieve (4096 * 1471 + 1) (1471 * roots64.length)) 414493 roots64 420497 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk64 : Nat.primeCounting (4160 * 1471) = 420497 ∧
     ∀ k, 4096 < k → k ≤ 4160 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1688,13 +1425,9 @@ def roots65 : List ℕ := [1834, 1834, 1834, 1834, 1835, 1835, 1835, 1835, 1835,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check65 : check (sieve (4160 * 1471 + 1) (1471 * roots65.length)) 420497 roots65 426506 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk65 : Nat.primeCounting (4224 * 1471) = 426506 ∧
     ∀ k, 4160 < k → k ≤ 4224 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1707,13 +1440,9 @@ def roots66 : List ℕ := [1847, 1847, 1847, 1847, 1848, 1848, 1848, 1848, 1848,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check66 : check (sieve (4224 * 1471 + 1) (1471 * roots66.length)) 426506 roots66 432578 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk66 : Nat.primeCounting (4288 * 1471) = 432578 ∧
     ∀ k, 4224 < k → k ≤ 4288 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1726,13 +1455,9 @@ def roots67 : List ℕ := [1860, 1860, 1860, 1861, 1861, 1861, 1861, 1861, 1862,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check67 : check (sieve (4288 * 1471 + 1) (1471 * roots67.length)) 432578 roots67 438515 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk67 : Nat.primeCounting (4352 * 1471) = 438515 ∧
     ∀ k, 4288 < k → k ≤ 4352 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1745,13 +1470,9 @@ def roots68 : List ℕ := [1873, 1873, 1873, 1873, 1874, 1874, 1874, 1874, 1874,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check68 : check (sieve (4352 * 1471 + 1) (1471 * roots68.length)) 438515 roots68 444492 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk68 : Nat.primeCounting (4416 * 1471) = 444492 ∧
     ∀ k, 4352 < k → k ≤ 4416 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1764,13 +1485,9 @@ def roots69 : List ℕ := [1885, 1886, 1886, 1886, 1886, 1886, 1887, 1887, 1887,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check69 : check (sieve (4416 * 1471 + 1) (1471 * roots69.length)) 444492 roots69 450533 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk69 : Nat.primeCounting (4480 * 1471) = 450533 ∧
     ∀ k, 4416 < k → k ≤ 4480 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1783,13 +1500,9 @@ def roots70 : List ℕ := [1898, 1898, 1899, 1899, 1899, 1899, 1899, 1900, 1900,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check70 : check (sieve (4480 * 1471 + 1) (1471 * roots70.length)) 450533 roots70 456491 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk70 : Nat.primeCounting (4544 * 1471) = 456491 ∧
     ∀ k, 4480 < k → k ≤ 4544 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1802,13 +1515,9 @@ def roots71 : List ℕ := [1911, 1911, 1911, 1911, 1911, 1912, 1912, 1912, 1912,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check71 : check (sieve (4544 * 1471 + 1) (1471 * roots71.length)) 456491 roots71 462516 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk71 : Nat.primeCounting (4608 * 1471) = 462516 ∧
     ∀ k, 4544 < k → k ≤ 4608 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1821,13 +1530,9 @@ def roots72 : List ℕ := [1923, 1923, 1924, 1924, 1924, 1924, 1924, 1925, 1925,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check72 : check (sieve (4608 * 1471 + 1) (1471 * roots72.length)) 462516 roots72 468521 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk72 : Nat.primeCounting (4672 * 1471) = 468521 ∧
     ∀ k, 4608 < k → k ≤ 4672 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1840,13 +1545,9 @@ def roots73 : List ℕ := [1936, 1936, 1936, 1936, 1936, 1937, 1937, 1937, 1937,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check73 : check (sieve (4672 * 1471 + 1) (1471 * roots73.length)) 468521 roots73 474543 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk73 : Nat.primeCounting (4736 * 1471) = 474543 ∧
     ∀ k, 4672 < k → k ≤ 4736 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1859,13 +1560,9 @@ def roots74 : List ℕ := [1948, 1948, 1948, 1949, 1949, 1949, 1949, 1949, 1950,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check74 : check (sieve (4736 * 1471 + 1) (1471 * roots74.length)) 474543 roots74 480542 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk74 : Nat.primeCounting (4800 * 1471) = 480542 ∧
     ∀ k, 4736 < k → k ≤ 4800 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1878,13 +1575,9 @@ def roots75 : List ℕ := [1960, 1961, 1961, 1961, 1961, 1961, 1961, 1962, 1962,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check75 : check (sieve (4800 * 1471 + 1) (1471 * roots75.length)) 480542 roots75 486477 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk75 : Nat.primeCounting (4864 * 1471) = 486477 ∧
     ∀ k, 4800 < k → k ≤ 4864 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1897,13 +1590,9 @@ def roots76 : List ℕ := [1972, 1973, 1973, 1973, 1973, 1973, 1974, 1974, 1974,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check76 : check (sieve (4864 * 1471 + 1) (1471 * roots76.length)) 486477 roots76 492429 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk76 : Nat.primeCounting (4928 * 1471) = 492429 ∧
     ∀ k, 4864 < k → k ≤ 4928 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1916,13 +1605,9 @@ def roots77 : List ℕ := [1985, 1985, 1985, 1985, 1985, 1985, 1986, 1986, 1986,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check77 : check (sieve (4928 * 1471 + 1) (1471 * roots77.length)) 492429 roots77 498381 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk77 : Nat.primeCounting (4992 * 1471) = 498381 ∧
     ∀ k, 4928 < k → k ≤ 4992 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1935,13 +1620,9 @@ def roots78 : List ℕ := [1996, 1997, 1997, 1997, 1997, 1997, 1998, 1998, 1998,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check78 : check (sieve (4992 * 1471 + 1) (1471 * roots78.length)) 498381 roots78 504324 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk78 : Nat.primeCounting (5056 * 1471) = 504324 ∧
     ∀ k, 4992 < k → k ≤ 5056 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1954,13 +1635,9 @@ def roots79 : List ℕ := [2008, 2008, 2009, 2009, 2009, 2009, 2009, 2010, 2010,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check79 : check (sieve (5056 * 1471 + 1) (1471 * roots79.length)) 504324 roots79 510232 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk79 : Nat.primeCounting (5120 * 1471) = 510232 ∧
     ∀ k, 5056 < k → k ≤ 5120 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1973,13 +1650,9 @@ def roots80 : List ℕ := [2020, 2020, 2020, 2021, 2021, 2021, 2021, 2021, 2022,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check80 : check (sieve (5120 * 1471 + 1) (1471 * roots80.length)) 510232 roots80 516197 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk80 : Nat.primeCounting (5184 * 1471) = 516197 ∧
     ∀ k, 5120 < k → k ≤ 5184 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -1992,13 +1665,9 @@ def roots81 : List ℕ := [2032, 2032, 2032, 2032, 2033, 2033, 2033, 2033, 2033,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check81 : check (sieve (5184 * 1471 + 1) (1471 * roots81.length)) 516197 roots81 522154 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk81 : Nat.primeCounting (5248 * 1471) = 522154 ∧
     ∀ k, 5184 < k → k ≤ 5248 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -2011,13 +1680,9 @@ def roots82 : List ℕ := [2044, 2044, 2044, 2044, 2044, 2044, 2045, 2045, 2045,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check82 : check (sieve (5248 * 1471 + 1) (1471 * roots82.length)) 522154 roots82 528060 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk82 : Nat.primeCounting (5312 * 1471) = 528060 ∧
     ∀ k, 5248 < k → k ≤ 5312 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -2030,13 +1695,9 @@ def roots83 : List ℕ := [2055, 2055, 2055, 2056, 2056, 2056, 2056, 2056, 2056,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check83 : check (sieve (5312 * 1471 + 1) (1471 * roots83.length)) 528060 roots83 534004 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk83 : Nat.primeCounting (5376 * 1471) = 534004 ∧
     ∀ k, 5312 < k → k ≤ 5376 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -2049,13 +1710,9 @@ def roots84 : List ℕ := [2067, 2067, 2067, 2067, 2067, 2067, 2068, 2068, 2068,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check84 : check (sieve (5376 * 1471 + 1) (1471 * roots84.length)) 534004 roots84 539921 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk84 : Nat.primeCounting (5440 * 1471) = 539921 ∧
     ∀ k, 5376 < k → k ≤ 5440 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -2068,13 +1725,9 @@ def roots85 : List ℕ := [2078, 2078, 2078, 2079, 2079, 2079, 2079, 2079, 2079,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check85 : check (sieve (5440 * 1471 + 1) (1471 * roots85.length)) 539921 roots85 545810 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk85 : Nat.primeCounting (5504 * 1471) = 545810 ∧
     ∀ k, 5440 < k → k ≤ 5504 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -2087,13 +1740,9 @@ def roots86 : List ℕ := [2089, 2089, 2090, 2090, 2090, 2090, 2090, 2090, 2091,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check86 : check (sieve (5504 * 1471 + 1) (1471 * roots86.length)) 545810 roots86 551731 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk86 : Nat.primeCounting (5568 * 1471) = 551731 ∧
     ∀ k, 5504 < k → k ≤ 5568 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -2106,13 +1755,9 @@ def roots87 : List ℕ := [2101, 2101, 2101, 2101, 2101, 2101, 2102, 2102, 2102,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check87 : check (sieve (5568 * 1471 + 1) (1471 * roots87.length)) 551731 roots87 557660 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk87 : Nat.primeCounting (5632 * 1471) = 557660 ∧
     ∀ k, 5568 < k → k ≤ 5632 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -2125,13 +1770,9 @@ def roots88 : List ℕ := [2112, 2112, 2112, 2112, 2113, 2113, 2113, 2113, 2113,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check88 : check (sieve (5632 * 1471 + 1) (1471 * roots88.length)) 557660 roots88 563552 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk88 : Nat.primeCounting (5696 * 1471) = 563552 ∧
     ∀ k, 5632 < k → k ≤ 5696 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -2144,13 +1785,9 @@ def roots89 : List ℕ := [2123, 2123, 2123, 2123, 2124, 2124, 2124, 2124, 2124,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check89 : check (sieve (5696 * 1471 + 1) (1471 * roots89.length)) 563552 roots89 569400 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk89 : Nat.primeCounting (5760 * 1471) = 569400 ∧
     ∀ k, 5696 < k → k ≤ 5760 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -2163,13 +1800,9 @@ def roots90 : List ℕ := [2134, 2134, 2134, 2135, 2135, 2135, 2135, 2135, 2135,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check90 : check (sieve (5760 * 1471 + 1) (1471 * roots90.length)) 569400 roots90 575346 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk90 : Nat.primeCounting (5824 * 1471) = 575346 ∧
     ∀ k, 5760 < k → k ≤ 5824 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -2182,13 +1815,9 @@ def roots91 : List ℕ := [2145, 2145, 2145, 2146, 2146, 2146, 2146, 2146, 2147,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check91 : check (sieve (5824 * 1471 + 1) (1471 * roots91.length)) 575346 roots91 581303 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk91 : Nat.primeCounting (5888 * 1471) = 581303 ∧
     ∀ k, 5824 < k → k ≤ 5888 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -2201,13 +1830,9 @@ def roots92 : List ℕ := [2156, 2156, 2156, 2157, 2157, 2157, 2157, 2157, 2157,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check92 : check (sieve (5888 * 1471 + 1) (1471 * roots92.length)) 581303 roots92 587184 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk92 : Nat.primeCounting (5952 * 1471) = 587184 ∧
     ∀ k, 5888 < k → k ≤ 5952 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -2220,13 +1845,9 @@ def roots93 : List ℕ := [2167, 2167, 2167, 2168, 2168, 2168, 2168, 2168, 2168,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check93 : check (sieve (5952 * 1471 + 1) (1471 * roots93.length)) 587184 roots93 593086 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk93 : Nat.primeCounting (6016 * 1471) = 593086 ∧
     ∀ k, 5952 < k → k ≤ 6016 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -2239,13 +1860,9 @@ def roots94 : List ℕ := [2178, 2178, 2178, 2178, 2179, 2179, 2179, 2179, 2179,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check94 : check (sieve (6016 * 1471 + 1) (1471 * roots94.length)) 593086 roots94 598964 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk94 : Nat.primeCounting (6080 * 1471) = 598964 ∧
     ∀ k, 6016 < k → k ≤ 6080 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -2258,13 +1875,9 @@ def roots95 : List ℕ := [2189, 2189, 2189, 2189, 2189, 2190, 2190, 2190, 2190,
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check95 : check (sieve (6080 * 1471 + 1) (1471 * roots95.length)) 598964 roots95 604791 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk95 : Nat.primeCounting (6144 * 1471) = 604791 ∧
     ∀ k, 6080 < k → k ≤ 6144 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
@@ -2274,20 +1887,14 @@ def roots96 : List ℕ := [2199, 2199, 2200, 2200, 2200, 2200]
 
 
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem check96 : check (sieve (6144 * 1471 + 1) (1471 * roots96.length)) 604791 roots96 605350 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem chunk96 : Nat.primeCounting (6150 * 1471) = 605350 ∧
     ∀ k, 6144 < k → k ≤ 6150 → ∀ t,
       Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
   exact chunk_spec 6144 roots96 604791 605350 (chunk95.1) (by decide) (by decide) check96
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 10000 in
 theorem allNontri (k : ℕ) (hk : 0 < k) (hb : k ≤ 6150) (t : ℕ) :
     Nat.primeCounting (k * 1471) ≠ t * (t + 1) / 2 := by
   by_cases hb0_96 : k ≤ 3136
@@ -2684,3 +2291,6 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a237598.main) := by
   have hp := OMA.A237598Certificate.primeBound
   have hb : k ≤ 6150 := by omega
   exact OMA.A237598Certificate.allNontri k hk hb t ht
+
+end
+end
