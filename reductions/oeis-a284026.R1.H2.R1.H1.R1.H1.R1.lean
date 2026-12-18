@@ -1,0 +1,20 @@
+import OMAReductions.R_oeis_a284026_R1_H2_R1_H1_R1
+import Mathlib
+
+open OMA.S_oeis_a284026
+
+/-! Split at the least admissible value. -/
+
+namespace OMA.R_oeis_a284026_R1_H2_R1_H1_R1_H1_R1
+
+def H1 : Prop := ∀ t : ℕ, 22 ≤ t → t ≤ 28 → t % 4 = 1 → t = 25 → cell 782 t 3 2 = false
+def H2 : Prop := ∀ t : ℕ, 22 ≤ t → t ≤ 28 → t % 4 = 1 → t ≠ 25 → cell 782 t 3 2 = false
+theorem main : H1 → H2 → OMA.R_oeis_a284026_R1_H2_R1_H1_R1.H1 := by
+  intro hA hB t
+  intro h1
+  intro h2
+  intro h3
+  by_cases h : t = 25
+  · exact hA t h1 h2 h3 h
+  · exact hB t h1 h2 h3 h
+end OMA.R_oeis_a284026_R1_H2_R1_H1_R1_H1_R1
