@@ -103,11 +103,6 @@ private theorem vals_ok : ∀ j : ℕ, j < 512 →
        first | omega | (interval_cases n <;> norm_num))
     | norm_num
 
-private theorem vals_step (j : ℕ) (hj : j < 512) :
-    nextPrime (vals.getD j 0 + (513 + j)) = vals.getD (j + 1) 0 ∧
-      vals.getD j 0 < vals.getD (j + 1) 0 :=
-  vals_ok j hj
-
 set_option maxRecDepth 1000000 in
 private theorem vals_zero : vals.getD 0 0 = 127493 := by
   simp only [vals, List.getD_cons_zero]
@@ -130,7 +125,7 @@ theorem OMA.solution : OMA.R_oeis_a362527_R2_H1_R1.H2 := by
         rw [show 513 + 0 = 513 by omega, hstart, vals_zero]
     | succ j ih =>
         have hprev := ih (by omega)
-        have hstep := (OMA.R_oeis_a362527_R2_H1_R1.vals_step j (by omega)).1
+        have hstep := (OMA.R_oeis_a362527_R2_H1_R1.vals_ok j (by omega)).1
         rw [show 513 + (j + 1) = (513 + j) + 1 by omega]
         rw [OMA.R_oeis_a362527_R2_H1_R1.a_succ (513 + j) (by omega)]
         rw [hprev, hstep]
@@ -148,4 +143,4 @@ theorem OMA.solution : OMA.R_oeis_a362527_R2_H1_R1.H2 := by
         OMA.R_oeis_a362527_R2_H1_R1.vals.getD (j + 1) 0 := by
       rw [show 513 + j + 1 = 513 + (j + 1) by omega, hvals (j + 1) (by omega)]
     rw [hnext]
-    exact (OMA.R_oeis_a362527_R2_H1_R1.vals_step j hj).2
+    exact (OMA.R_oeis_a362527_R2_H1_R1.vals_ok j hj).2
